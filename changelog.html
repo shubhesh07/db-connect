@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DB Connect Changelog — release notes for every version</title>
-    <meta name="description" content="What changed in each DB Connect release: new engines, features and fixes for MySQL, PostgreSQL, Redshift, DynamoDB, Redis, MongoDB and Elasticsearch/OpenSearch.">
+    <meta name="description" content="What changed in each DB Connect release: new engines, features and fixes for the free desktop database client for macOS and Windows.">
     <link rel="canonical" href="https://shubhesh07.github.io/db-connect/changelog.html">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -97,10 +97,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -390,7 +390,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -456,12 +456,13 @@
         .cl ul { padding-left: 20px; color: var(--text-muted); display:grid; gap: 6px; font-size: .95rem; }
         .cl code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: .85em; }
         .cl .date { color: var(--text-muted); font-size: .85rem; font-weight: 400; margin-left: 8px; }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
 <nav>
     <div class="container">
-        <a href="#" class="logo">DB<span>Connect</span></a>
+        <a href="index.html" class="logo">DB<span>Connect</span></a>
         <div class="nav-links">
             <a href="index.html#whats-new">What's new</a>
             <a href="index.html#features">Features</a>
@@ -475,6 +476,7 @@
         </div>
     </div>
 </nav>
+<main>
 <section class="page cl">
     <div class="container" style="max-width:860px">
         <h1>Changelog</h1>
@@ -959,6 +961,7 @@
 </ul>
     </div>
 </section>
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://github.com/shubhesh07" target="_blank" rel="noopener">Shubhesh Shukla</a> · <a href="https://github.com/shubhesh07/db-connect" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/shubhesh07/db-connect/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a> · <a href="https://github.com/shubhesh07/db-connect/releases" target="_blank" rel="noopener">Releases</a> · Free for personal and commercial use</p>

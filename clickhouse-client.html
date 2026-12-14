@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ClickHouse client for macOS and Windows — DB Connect</title>
-    <meta name="description" content="A free, native ClickHouse client for macOS and Windows: SQL editor with per-tab sessions and Explain, an engine-aware schema explorer, a performance pane over the system tables, streaming export and import, and grid edits checked by a server-side dry run. Works with ClickHouse Cloud.">
+    <meta name="description" content="Free native ClickHouse client for macOS and Windows: SQL editor with Explain, schema explorer, performance pane, streaming export and ClickHouse Cloud support.">
     <meta name="keywords" content="clickhouse client, clickhouse gui, clickhouse client mac, free clickhouse client, clickhouse ide, clickhouse sql editor, clickhouse cloud client, clickhouse desktop app, tabix alternative, clickhouse play alternative">
     <link rel="canonical" href="https://shubhesh07.github.io/db-connect/clickhouse-client.html">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -107,10 +107,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -400,7 +400,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -485,6 +485,7 @@
         .try h2 { margin-top: 0; }
         pre.snippet { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 0 0 24px; overflow-x: auto; }
         pre.snippet code { background: none; padding: 0; font-size: .88rem; line-height: 1.55; color: var(--text); }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
@@ -508,6 +509,7 @@
         </div>
     </div>
 </nav>
+<main>
 <section class="page">
     <div class="container">
         <h1>A free ClickHouse client with sessions, Explain and a dry run for every edit</h1>
@@ -542,10 +544,11 @@ LIMIT 20</code></pre>
         <p style="color:var(--text-muted);margin-bottom:12px">The Play UI that ships with every ClickHouse server is free and needs nothing installed, but it is one query box per browser tab, with no schema explorer, history or safety rails. Tabix is an open-source web client with a schema tree and charts. DBeaver and DataGrip reach ClickHouse through the JDBC driver and are capable general-purpose IDEs, but they do not read the system tables into a performance view or check what a mutation will touch before running it. DB Connect is for engineers who query ClickHouse next to the transactional databases, caches and search clusters behind it: one desktop app with every connection, per-tab sessions, a performance pane, grid edits behind a server-side dry run, and a local MCP server for AI tools. Pick by workflow, not by feature count, and check each tool's current docs, since all of them change often.</p>
         <p class="fine">Corrections are welcome: <a href="https://github.com/shubhesh07/db-connect/issues" target="_blank" rel="noopener">open an issue</a>.</p>
         <div class="faq"><h2>Frequently asked</h2><details><summary>Does DB Connect support ClickHouse?</summary><p>Yes, since v3.8.0. It connects over the ClickHouse HTTP interface (port 8123, or 8443 with TLS) to self-managed servers and ClickHouse Cloud. The same app also covers MySQL, PostgreSQL, Redshift, DynamoDB, Redis, MongoDB and Elasticsearch/OpenSearch.</p></details><details><summary>Is there a free ClickHouse GUI for Mac?</summary><p>Yes. DB Connect is free for personal and commercial use, runs natively on macOS (Intel and Apple Silicon) and Windows x64, and needs no account. Install it with <code>brew install --cask shubhesh07/db-connect/db-connect</code> or download the DMG.</p></details><details><summary>Can I edit rows in ClickHouse from the grid?</summary><p>Yes, once you turn on &quot;Allow grid edits&quot; for the connection. ClickHouse has no unique keys and a mutation reports no row count and cannot be rolled back, so DB Connect runs a dry run first: each edited row is matched on the server and must match exactly one row, the dialog shows the exact statement and how many parts it rewrites, and Apply stays disabled until every change is safe. Identical twin rows and rows that vanished since the query are refused.</p></details><details><summary>Does it work with ClickHouse Cloud?</summary><p>Yes. Use the service host (it ends in .clickhouse.cloud) on port 8443 with TLS, and the user and password from the Cloud console. The form flips the default port when you toggle TLS and recognises Cloud hosts.</p></details><details><summary>Is it safe to point at a production ClickHouse?</summary><p>Read-only connections send readonly=2 and allow_ddl=0 on every request, so the server itself refuses writes and DDL. Production-tagged connections ask before every write, including INSERT, mutations, OPTIMIZE, DDL, partition operations, SYSTEM and KILL, and every grid edit is shown as a dry run first. Credentials are encrypted with the key in your OS keychain.</p></details><details><summary>Can Claude or Cursor query my ClickHouse?</summary><p>Yes, through DB Connect&#x27;s local MCP server. It&#x27;s off by default, listens on 127.0.0.1, needs a bearer token, and only reaches connections you allow-list. list_databases, list_tables, describe_table, run_query, explain_query, active_sessions, slow_queries and cluster_health work on ClickHouse connections; without a write grant run_query runs with readonly=2.</p></details></div>
-        <div class="cta"><h2>Free. Native. No account.</h2><p style="color:var(--text-muted)">macOS (Intel + Apple Silicon) and Windows x64, about 35 MB. Also available via <code>brew install --cask shubhesh07/db-connect/db-connect</code>.</p>
+        <div class="cta"><h2>Free. Native. No account.</h2><p style="color:var(--text-muted)">macOS (Intel + Apple Silicon) and Windows x64. The download is about 35 MB on macOS and 20 MB on Windows. Also available via <code>brew install --cask shubhesh07/db-connect/db-connect</code>.</p>
             <div class="hero-buttons"><a href="index.html#download" class="btn btn-primary">All download options</a><a href="index.html#comparison" class="btn btn-secondary">How it compares</a></div></div>
     </div>
 </section>
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://github.com/shubhesh07" target="_blank" rel="noopener">Shubhesh Shukla</a> · <a href="https://github.com/shubhesh07/db-connect" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/shubhesh07/db-connect/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a> · <a href="https://github.com/shubhesh07/db-connect/releases" target="_blank" rel="noopener">Releases</a> · Free for personal and commercial use</p>

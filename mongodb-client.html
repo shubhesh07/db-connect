@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Free MongoDB GUI with SQL — DB Connect</title>
-    <meta name="description" content="A free, native MongoDB client for macOS and Windows: query collections with SQL or mongosh syntax, edit documents as typed extended JSON, build aggregation pipelines with per-stage preview, manage indexes, users and roles. Works with Atlas.">
+    <meta name="description" content="Free native MongoDB client for macOS and Windows. Query with SQL or mongosh syntax, edit documents, build pipelines and manage indexes. Works with Atlas.">
     <meta name="keywords" content="mongodb gui, mongodb client, mongodb gui mac, free mongodb gui, mongodb compass alternative, studio 3t alternative, query mongodb with sql, mongosh gui, mongodb atlas client, documentdb client">
     <link rel="canonical" href="https://shubhesh07.github.io/db-connect/mongodb-client.html">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -107,10 +107,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -400,7 +400,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -483,6 +483,7 @@
         .article ol, .article ul { padding-left: 22px; margin-bottom: 14px; }
         .try { margin: 40px 0; padding: 22px 24px; background: var(--surface); border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 12px; }
         .try h2 { margin-top: 0; }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
@@ -506,6 +507,7 @@
         </div>
     </div>
 </nav>
+<main>
 <section class="page">
     <div class="container">
         <h1>A free MongoDB GUI where you can query with SQL or mongosh</h1>
@@ -520,7 +522,7 @@
             <code style="margin-top:8px">curl -fsSL https://github.com/shubhesh07/db-connect/releases/latest/download/install.sh | bash</code>
             <div class="qi-hint">Homebrew or the one-line installer. One universal build for Intel and Apple Silicon; Windows x64 uses the installer above.</div>
         </div>
-        <div class="shot"><img src="screenshots/hero-sql.png" alt="DB Connect main window: SQL editor and results grid, with saved connections grouped by database engine in the sidebar (PostgreSQL query shown)" width="2000" height="906" loading="lazy"></div>
+        <div class="shot"><img src="screenshots/hero-sql.webp" alt="DB Connect main window: SQL editor and results grid, with saved connections grouped by database engine in the sidebar (PostgreSQL query shown)" width="2000" height="906" loading="lazy"></div>
         <p class="caption">The same editor and grid serve every engine. This capture is a PostgreSQL tab; MongoDB tabs take SQL or mongosh syntax.</p>
         <h2 class="block">A MongoDB client with the tools you reach for every day</h2>
         <div class="cols"><div class="col"><h3>Query with SQL</h3><p><code>SELECT country, COUNT(*) FROM orders WHERE status = 'paid' GROUP BY country HAVING COUNT(*) &gt; 10</code> becomes an aggregation pipeline. Simple filters become a <code>find</code>. Reads without a LIMIT are capped at 500 documents.</p></div><div class="col"><h3>…or mongosh syntax</h3><p><code>db.orders.find({status: 'paid'}).sort({created: -1}).limit(20)</code> works as typed. JSON is parsed leniently, so bare keys, single quotes, <code>ObjectId()</code> and <code>ISODate()</code> are all fine.</p></div><div class="col"><h3>Explorer with sampled fields</h3><p>Browse databases, then collections, then fields, with the types each field takes in a sample of documents. Clicking a collection opens its first documents. There's also a sampled schema analyzer and collection stats.</p></div><div class="col"><h3>Document editor</h3><p>Edit documents as typed extended JSON, so <code>NumberLong</code> stays 64-bit and dates stay dates. Saves are optimistic, and you can clone a document. Nested values in the grid expand into a tree. Edits happen in the document editor; the grid is read-only for MongoDB.</p></div><div class="col"><h3>Aggregation pipeline builder</h3><p>Build a pipeline stage by stage and preview the output after each stage before you run the whole thing.</p></div><div class="col"><h3>Indexes, explain, validation</h3><p>An index manager, a visual explain tree that shows whether your query used an index, and the collection's validation rules.</p></div><div class="col"><h3>Import and export</h3><p>JSON and CSV in both directions, from the collection's context menu.</p></div><div class="col"><h3>Users, roles, change streams</h3><p>Manage database users and roles. Watch a collection's change stream live. A performance pane lists current operations and can kill one, behind the production confirmation.</p></div><div class="col"><h3>Atlas, self-hosted, behind a bastion</h3><p>Connect with a <code>mongodb://</code> or <code>mongodb+srv://</code> URI or with host and port. Auth can be SCRAM, X.509, AWS or PLAIN, with TLS certificates, read preference and an SSH tunnel. Tunnel secrets are encrypted like every other credential.</p></div><div class="col"><h3>Safe on production</h3><p>Read-only connections refuse writes. Production-tagged connections ask before writes, and shell writes such as <code>deleteMany</code> are detected as destructive. Credentials are encrypted, with the key in your OS keychain.</p></div><div class="col"><h3>MCP tools for AI assistants</h3><p><code>list_databases</code>, <code>list_tables</code>, <code>describe_table</code> and <code>run_query</code> all work against MongoDB. Reads are allowed; writes need a time-bounded grant from the desktop app.</p></div><div class="col"><h3>Your other databases, same window</h3><p>MySQL, PostgreSQL, Amazon Redshift, DynamoDB, Redis and Elasticsearch/OpenSearch live in the same app, with one credential store and one query history.</p></div></div>
@@ -528,10 +530,11 @@
         <p style="color:var(--text-muted);margin-bottom:12px">MongoDB Compass is the free official GUI. Studio 3T and NoSQLBooster are mature commercial tools with free editions. Here's where DB Connect fits:</p>
         <div class="table-wrap"><table class="comparison-table"><thead><tr><th></th><th class="highlight-col">DB Connect</th><th>MongoDB Compass</th><th>Studio 3T</th><th>NoSQLBooster</th><th>DBeaver</th></tr></thead><tbody><tr><td>Price</td><td class="highlight-col">Free</td><td>Free</td><td>Paid; free edition with limits<sup>*</sup></td><td>Paid; free edition with limits<sup>*</sup></td><td>MongoDB is in paid editions, not Community<sup>*</sup></td></tr><tr><td>App type</td><td class="highlight-col">Native (Go + system webview)</td><td>Electron</td><td>Java<sup>*</sup></td><td>Electron<sup>*</sup></td><td>Java (Eclipse)</td></tr><tr><td>macOS and Windows</td><td class="highlight-col">Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>SQL queries</td><td class="highlight-col">Yes, translated to find / aggregate</td><td>No<sup>*</sup></td><td>Yes<sup>*</sup></td><td>Yes<sup>*</sup></td><td>Check vendor<sup>*</sup></td></tr><tr><td>mongosh-style queries</td><td class="highlight-col">Yes</td><td>Embedded mongosh</td><td>Yes</td><td>Yes</td><td>Check vendor<sup>*</sup></td></tr><tr><td>Aggregation builder</td><td class="highlight-col">Yes, per-stage preview</td><td>Yes</td><td>Yes</td><td>Check vendor<sup>*</sup></td><td>Check vendor<sup>*</sup></td></tr><tr><td>Schema analysis</td><td class="highlight-col">Yes (sampled)</td><td>Yes</td><td>Yes</td><td>Check vendor<sup>*</sup></td><td>Check vendor<sup>*</sup></td></tr><tr><td>Local MCP server</td><td class="highlight-col">Yes (allow-listed)</td><td>Check vendor<sup>*</sup></td><td>Check vendor<sup>*</sup></td><td>Check vendor<sup>*</sup></td><td>Check vendor<sup>*</sup></td></tr><tr><td>Other engines in the same app</td><td class="highlight-col">MySQL, PostgreSQL, Redshift, DynamoDB, Redis, Elasticsearch/OpenSearch</td><td>MongoDB only</td><td>MongoDB only</td><td>MongoDB only</td><td>Many</td></tr></tbody></table></div><p class="fine"><sup>*</sup> As of 2026. These products change often and some features sit in specific paid tiers, so check each vendor's site before you decide. Corrections are welcome: <a href="https://github.com/shubhesh07/db-connect/issues" target="_blank" rel="noopener">open an issue</a>.</p>
         <div class="faq"><h2>Frequently asked</h2><details><summary>Is there a free MongoDB GUI for Mac?</summary><p>Yes. DB Connect is free for personal and commercial use, runs natively on macOS (Intel and Apple Silicon) and Windows x64, and needs no account. Install it with <code>brew install --cask shubhesh07/db-connect/db-connect</code> or download the DMG.</p></details><details><summary>Can I query MongoDB with SQL?</summary><p>Yes. <code>SELECT</code> with <code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code>/<code>OFFSET</code>, <code>GROUP BY</code> with COUNT/SUM/AVG/MIN/MAX, <code>HAVING</code> and <code>DISTINCT</code> is translated to a find or an aggregation pipeline. <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code> work too. <code>LIKE</code> becomes an anchored, case-insensitive regex, a bare <code>id</code> means <code>_id</code>, and 24-character hex strings are treated as ObjectIds.</p></details><details><summary>What is a free alternative to Studio 3T?</summary><p>DB Connect is free and covers SQL queries, mongosh-style queries, a document editor, an aggregation pipeline builder with per-stage preview, index management, explain, JSON/CSV import and export, and users and roles. It doesn't try to match every Studio 3T feature, so compare against your own workflow.</p></details><details><summary>Is DB Connect a good MongoDB Compass alternative?</summary><p>Compass is free and made by MongoDB, and it's a good tool. DB Connect is worth a look if you also want SQL queries against collections, a local MCP server for AI tools, or MySQL, PostgreSQL, Redshift, DynamoDB, Redis and Elasticsearch/OpenSearch in the same app.</p></details><details><summary>Does it work with MongoDB Atlas?</summary><p>Yes. Paste the <code>mongodb+srv://</code> connection string Atlas gives you, or enter host and port. Supported auth mechanisms are SCRAM, X.509 certificates, AWS and PLAIN, and you can set TLS certificates and read preference.</p></details><details><summary>Does it work with Amazon DocumentDB?</summary><p>DocumentDB speaks the MongoDB wire protocol, so you connect the same way: a URI, a TLS CA file, and an SSH tunnel through a bastion in the VPC if needed. It isn't on the tested list, and features DocumentDB doesn't implement will return the server's own error. Try it on a non-production cluster first.</p></details><details><summary>Can Claude or Cursor query my MongoDB?</summary><p>Yes, through DB Connect's local MCP server. It's off by default, listens on 127.0.0.1, needs a bearer token, and only reaches connections you allow-list. Reads are allowed; writes need a time-bounded grant you give from the desktop app, and results are capped at 500 rows.</p></details></div>
-        <div class="cta"><h2>Free. Native. No account.</h2><p style="color:var(--text-muted)">macOS (Intel + Apple Silicon) and Windows x64, about 35 MB. Also available via <code>brew install --cask shubhesh07/db-connect/db-connect</code>.</p>
+        <div class="cta"><h2>Free. Native. No account.</h2><p style="color:var(--text-muted)">macOS (Intel + Apple Silicon) and Windows x64. The download is about 35 MB on macOS and 20 MB on Windows. Also available via <code>brew install --cask shubhesh07/db-connect/db-connect</code>.</p>
             <div class="hero-buttons"><a href="index.html#download" class="btn btn-primary">All download options</a><a href="index.html#comparison" class="btn btn-secondary">How it compares</a></div></div>
     </div>
 </section>
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://github.com/shubhesh07" target="_blank" rel="noopener">Shubhesh Shukla</a> · <a href="https://github.com/shubhesh07/db-connect" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/shubhesh07/db-connect/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a> · <a href="https://github.com/shubhesh07/db-connect/releases" target="_blank" rel="noopener">Releases</a> · Free for personal and commercial use</p>

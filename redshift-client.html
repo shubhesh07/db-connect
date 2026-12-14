@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Free Amazon Redshift Client with IAM Auth — DB Connect</title>
-    <meta name="description" content="A free Redshift desktop client: IAM or password auth, SSH tunnel, Redshift-aware autocomplete, structured EXPLAIN with redistribution warnings, WLM queue time, UNLOAD/COPY generators, table health and Spectrum schemas.">
+    <meta name="description" content="Free Amazon Redshift client for macOS and Windows: IAM or password login, Serverless support, slow-query and WLM views, table health and COPY/UNLOAD builders.">
     <meta name="keywords" content="redshift client, amazon redshift gui, redshift desktop client, redshift iam authentication, redshift query tool, free redshift client">
     <link rel="canonical" href="https://shubhesh07.github.io/db-connect/redshift-client.html">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -18,7 +18,7 @@
     <meta name="twitter:title" content="Free Amazon Redshift Client with IAM Auth — DB Connect">
     <meta name="twitter:description" content="A free Redshift desktop client: IAM or password auth, SSH tunnel, Redshift-aware autocomplete, structured EXPLAIN with redistribution warnings, WLM queue time, UNLOAD/COPY generators, table health and Spectrum schemas.">
     <meta name="twitter:image" content="https://shubhesh07.github.io/db-connect/og-image.png">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it support Redshift Serverless?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 IAM auth uses GetCredentials with the workgroup name; password auth works as well."}}, {"@type": "Question", "name": "Does schema selection actually apply?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. search_path is pinned to the same connection as the statement, so unqualified table names resolve to the schema you picked."}}, {"@type": "Question", "name": "Can I export results?", "acceptedAnswer": {"@type": "Answer", "text": "CSV, JSON, Excel, or Redshift-correct INSERT statements. For bulk moves use the UNLOAD generator."}}, {"@type": "Question", "name": "Is there transaction support?", "acceptedAnswer": {"@type": "Answer", "text": "Statements auto-commit; the editor tells you explicitly instead of silently ignoring BEGIN/COMMIT."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it support Redshift Serverless?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — IAM auth uses GetCredentials with the workgroup name; password auth works as well."}}, {"@type": "Question", "name": "Does schema selection actually apply?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. search_path is pinned to the same connection as the statement, so unqualified table names resolve to the schema you picked."}}, {"@type": "Question", "name": "Can I export results?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: CSV, JSON, Excel, or INSERT statements. For bulk exports, use the UNLOAD generator."}}, {"@type": "Question", "name": "Is there transaction support?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use Begin, Commit and Rollback in the toolbar to run several statements as one transaction in a tab. Otherwise each statement commits on its own."}}, {"@type": "Question", "name": "Is there a free Redshift client for Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DB Connect is free for personal and commercial use on macOS (Apple Silicon and Intel) and Windows x64, with no account."}}, {"@type": "Question", "name": "Can I edit Redshift rows in the results grid?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for results from a single table. Rows are matched by the declared primary or unique key; without one, the result must include every column of the table."}}, {"@type": "Question", "name": "Why is the service class empty on Serverless?", "acceptedAnswer": {"@type": "Answer", "text": "Redshift Serverless does not use WLM service classes. Queue and execution time are still shown."}}]}</script>
 <style>
         :root {
             --bg: #0a0a0b;
@@ -107,10 +107,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -400,7 +400,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -466,12 +466,30 @@
         .cl ul { padding-left: 20px; color: var(--text-muted); display:grid; gap: 6px; font-size: .95rem; }
         .cl code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: .85em; }
         .cl .date { color: var(--text-muted); font-size: .85rem; font-weight: 400; margin-left: 8px; }
+        /* SEO pages: comparison wrapper, notes, article */
+        .table-wrap { overflow-x: auto; margin: 8px 0 12px; border: 1px solid var(--border); border-radius: 12px; }
+        .table-wrap .comparison-table td, .table-wrap .comparison-table th { text-align: left; }
+        .fine { font-size: .8rem; color: var(--text-muted); margin-bottom: 48px; }
+        .page h2.block { font-size: 1.6rem; margin: 8px 0 14px; letter-spacing: -0.01em; }
+        .note { padding: 12px 16px; background: rgba(249, 115, 22, 0.08); border: 1px solid rgba(249, 115, 22, 0.3); border-radius: 10px; color: var(--text); font-size: .92rem; margin: 0 0 28px; }
+        .page code, .faq code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: .85em; font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace; }
+        .page a:not(.btn) { color: var(--accent); }
+        .caption { font-size: .85rem; color: var(--text-muted); margin: -28px 0 36px; }
+        .article { max-width: 760px; margin: 0 auto; }
+        .article .byline { color: var(--text-muted); font-size: .9rem; margin-bottom: 18px; }
+        .article h2 { font-size: 1.4rem; margin: 36px 0 10px; letter-spacing: -0.01em; }
+        .article p, .article li { color: #c9c9d1; font-size: 1.02rem; margin-bottom: 14px; }
+        .article ol, .article ul { padding-left: 22px; margin-bottom: 14px; }
+        .try { margin: 40px 0; padding: 22px 24px; background: var(--surface); border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 12px; }
+        .try h2 { margin-top: 0; }
+        .steps { padding-left: 22px; margin: 0 0 40px; max-width: 820px; color: var(--text-muted); display: grid; gap: 8px; }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
 <nav>
     <div class="container">
-        <a href="#" class="logo">DB<span>Connect</span></a>
+        <a href="index.html" class="logo">DB<span>Connect</span></a>
         <div class="nav-links">
             <a href="index.html#whats-new">What's new</a>
             <a href="index.html#features">Features</a>
@@ -485,6 +503,7 @@
         </div>
     </div>
 </nav>
+<main>
 <section class="page">
     <div class="container">
         <h1>A Redshift client built for warehouse work</h1>
@@ -493,13 +512,25 @@
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-macOS.dmg" class="btn btn-primary">Download for macOS</a>
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-Windows-Setup.exe" class="btn btn-secondary">Download for Windows</a>
         </div>
-        <div class="shot"><img src="screenshots/explain-analyze.png" alt="EXPLAIN output in DB Connect with expensive steps highlighted" width="2000" height="906"></div>
+        <div class="shot"><img src="screenshots/explain-analyze.webp" alt="EXPLAIN output in DB Connect with expensive steps highlighted" width="2000" height="906"></div>
         <div class="cols"><div class="col"><h3>IAM authentication</h3><p>Temporary credentials via GetClusterCredentials (provisioned) or GetCredentials (serverless) using your AWS profile, SSO or default chain. Password auth still works.</p></div><div class="col"><h3>Structured EXPLAIN</h3><p>Rows, cost and distribution strategy parsed from the plan; DS_BCAST_INNER, DS_DIST_BOTH, nested loops and million-row sequential scans flagged.</p></div><div class="col"><h3>WLM visibility</h3><p>Slow queries show queue time vs execution time and service class — the first thing to check when a query is slow.</p></div><div class="col"><h3>UNLOAD / COPY generators</h3><p>Pick a table, S3 path, IAM role and format; get a correct statement as an editor draft.</p></div><div class="col"><h3>Table health in the tree</h3><p>Unsorted % and skew badges per table, VACUUM / ANALYZE suggestions, Spectrum external schemas browsable.</p></div><div class="col"><h3>Redshift-aware editor</h3><p>DISTKEY, SORTKEY, ENCODE, LISTAGG, APPROXIMATE COUNT(DISTINCT), DATE_TRUNC, NVL and friends in autocomplete — no MySQL noise.</p></div></div>
-        <div class="faq"><h2>Frequently asked</h2><details><summary>Does it support Redshift Serverless?</summary><p>Yes — IAM auth uses GetCredentials with the workgroup name; password auth works as well.</p></details><details><summary>Does schema selection actually apply?</summary><p>Yes. search_path is pinned to the same connection as the statement, so unqualified table names resolve to the schema you picked.</p></details><details><summary>Can I export results?</summary><p>CSV, JSON, Excel, or Redshift-correct INSERT statements. For bulk moves use the UNLOAD generator.</p></details><details><summary>Is there transaction support?</summary><p>Statements auto-commit; the editor tells you explicitly instead of silently ignoring BEGIN/COMMIT.</p></details></div>
+        <h2 class="block">Connect to Amazon Redshift</h2>
+        <ol class="steps"><li>Install with <code>brew install --cask shubhesh07/db-connect/db-connect</code>, or use the Windows installer.</li><li>Choose <strong>New connection → Redshift</strong>, then password or IAM sign-in.</li><li>With IAM, give the cluster and database user for a provisioned cluster, or the workgroup name for Redshift Serverless. DB Connect requests temporary credentials for you.</li><li>Pick an SSL mode, and add an SSH tunnel if the cluster is only reachable through a bastion.</li></ol>
+        <h2 class="block">See where query time goes</h2>
+        <p style="color:var(--text-muted);max-width:820px;margin-bottom:20px">The Performance pane reads Redshift’s system tables and views. It works on provisioned clusters and Serverless, with the differences noted below.</p>
+        <div class="cols"><div class="col"><h3>Slow queries</h3><p>The last 24 hours, with queue time and execution time side by side. Open a query to see each step, including disk use and skew.</p></div><div class="col"><h3>Live activity and locks</h3><p>What is running now, and which sessions are waiting on a lock.</p></div><div class="col"><h3>Table health</h3><p>Unsorted rows, skew and column encoding for each table.</p></div><div class="col"><h3>Advisor</h3><p>Tables that need VACUUM or ANALYZE, and distribution and sort key suggestions.</p></div><div class="col"><h3>Load errors</h3><p>Why a COPY failed, with a hint you can copy.</p></div><div class="col"><h3>WLM and queues</h3><p>Queues and rule actions on provisioned clusters. Serverless shows RPU usage instead.</p></div></div>
+        <h2 class="block">Move data in and out</h2>
+        <p style="color:var(--text-muted);max-width:820px;margin-bottom:20px">The COPY and UNLOAD generators write the statement from the table, S3 path, IAM role and format you pick, and open it in the editor so you can read it before running. For smaller results, export straight to CSV, JSON or Excel.</p>
+        <h2 class="block">Manage warehouse objects</h2>
+        <div class="cols"><div class="col"><h3>Tables</h3><p>Create and alter tables with DISTSTYLE, DISTKEY and SORTKEY, or duplicate one.</p></div><div class="col"><h3>Users, groups and grants</h3><p>See who can access what, and change it from the tree.</p></div><div class="col"><h3>Procedures and datashares</h3><p>Browse stored procedures and datashares next to your schemas.</p></div><div class="col"><h3>AI tools, with limits</h3><p>Claude Code, Cursor and other MCP clients can read schemas, explain queries and list slow ones. The server is off by default, listens only on your machine, needs a token and reaches only the connections you allow. Writes need a grant you give in the app, for 1 to 120 minutes.</p></div></div>
+        <h2 class="block">What it does not do</h2>
+        <p style="color:var(--text-muted);max-width:820px;margin-bottom:20px">Redshift has no EXPLAIN ANALYZE, so plans show estimates only. The UPDATE/DELETE preview is for MySQL and PostgreSQL. CSV file import is not available for Redshift, so use the COPY generator. Editor results stop at 50,000 rows; use a file export or UNLOAD for more. ER diagrams and schema compare are not available for Redshift, and there is no Linux build yet.</p>
+        <div class="faq"><h2>Frequently asked</h2><details><summary>Does it support Redshift Serverless?</summary><p>Yes — IAM auth uses GetCredentials with the workgroup name; password auth works as well.</p></details><details><summary>Does schema selection actually apply?</summary><p>Yes. search_path is pinned to the same connection as the statement, so unqualified table names resolve to the schema you picked.</p></details><details><summary>Can I export results?</summary><p>Yes: CSV, JSON, Excel, or INSERT statements. For bulk exports, use the UNLOAD generator.</p></details><details><summary>Is there transaction support?</summary><p>Yes. Use Begin, Commit and Rollback in the toolbar to run several statements as one transaction in a tab. Otherwise each statement commits on its own.</p></details><details><summary>Is there a free Redshift client for Mac?</summary><p>Yes. DB Connect is free for personal and commercial use on macOS (Apple Silicon and Intel) and Windows x64, with no account.</p></details><details><summary>Can I edit Redshift rows in the results grid?</summary><p>Yes, for results from a single table. Rows are matched by the declared primary or unique key; without one, the result must include every column of the table.</p></details><details><summary>Why is the service class empty on Serverless?</summary><p>Redshift Serverless does not use WLM service classes. Queue and execution time are still shown.</p></details></div>
         <div class="cta"><h2>Free. Native. No account.</h2><p style="color:var(--text-muted)">macOS (Intel + Apple Silicon) and Windows. Also available via <code>brew install --cask shubhesh07/db-connect/db-connect</code>.</p>
             <div class="hero-buttons"><a href="index.html#download" class="btn btn-primary">All download options</a><a href="index.html#comparison" class="btn btn-secondary">How it compares</a></div></div>
     </div>
 </section>
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://github.com/shubhesh07" target="_blank" rel="noopener">Shubhesh Shukla</a> · <a href="https://github.com/shubhesh07/db-connect" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/shubhesh07/db-connect/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a> · <a href="https://github.com/shubhesh07/db-connect/releases" target="_blank" rel="noopener">Releases</a> · Free for personal and commercial use</p>

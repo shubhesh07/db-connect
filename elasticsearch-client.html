@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Elasticsearch &amp; OpenSearch client for macOS and Windows — DB Connect</title>
-    <meta name="description" content="A free, native Elasticsearch and OpenSearch client for macOS and Windows: SQL and Kibana-style console in one editor, index explorer with mapping fields, document editing, Profile and Explain, and a cluster performance pane. Works with Elastic Cloud and AWS OpenSearch Service.">
+    <meta name="description" content="Free native Elasticsearch and OpenSearch client: SQL and Kibana-style console in one editor, document editing, Profile/Explain and a cluster performance pane.">
     <meta name="keywords" content="elasticsearch client, opensearch client, elasticsearch gui, opensearch gui, elasticsearch gui mac, free elasticsearch client, kibana dev tools alternative, opensearch dashboards alternative, elasticvue alternative, elasticsearch sql client, aws opensearch client, elastic cloud client">
     <link rel="canonical" href="https://shubhesh07.github.io/db-connect/elasticsearch-client.html">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -107,10 +107,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -400,7 +400,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -485,6 +485,7 @@
         .try h2 { margin-top: 0; }
         pre.snippet { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 0 0 24px; overflow-x: auto; }
         pre.snippet code { background: none; padding: 0; font-size: .88rem; line-height: 1.55; color: var(--text); }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
@@ -508,6 +509,7 @@
         </div>
     </div>
 </nav>
+<main>
 <section class="page">
     <div class="container">
         <h1>A free Elasticsearch and OpenSearch client with SQL and a console</h1>
@@ -544,10 +546,11 @@ GET /_cat/indices?v</code></pre>
         <p style="color:var(--text-muted);margin-bottom:12px">Kibana's Dev Tools console and OpenSearch Dashboards come with the stack, are free, and are the reference tools for their clusters; they also give you Discover, visualizations and dashboards, which DB Connect does not try to replace. They run in the browser, one deployment at a time. Elasticvue is a free, open-source Elasticsearch GUI that runs as a browser extension, desktop app or web app, and is a good fit if you want a focused cluster browser. DB Connect is for engineers who query the search cluster alongside the databases behind it: one desktop app with every connection, SQL and console in the same editor, grid edits behind production confirmation, a performance pane, and a local MCP server for AI tools. Pick by workflow, not by feature count, and check each tool's current docs, since all of them change often.</p>
         <p class="fine">Corrections are welcome: <a href="https://github.com/shubhesh07/db-connect/issues" target="_blank" rel="noopener">open an issue</a>.</p>
         <div class="faq"><h2>Frequently asked</h2><details><summary>Does DB Connect support Elasticsearch and OpenSearch?</summary><p>Yes, since v3.7.0. It connects to self-managed Elasticsearch and OpenSearch, Elastic Cloud, AWS OpenSearch Service and AWS Elasticsearch domains. The distribution and version are detected when you connect, and the same app also covers MySQL, PostgreSQL, Redshift, DynamoDB, Redis and MongoDB.</p></details><details><summary>Is there a free Elasticsearch GUI for Mac?</summary><p>Yes. DB Connect is free for personal and commercial use, runs natively on macOS (Intel and Apple Silicon) and Windows x64, and needs no account. Install it with <code>brew install --cask shubhesh07/db-connect/db-connect</code> or download the DMG.</p></details><details><summary>Can I query Elasticsearch with SQL?</summary><p>Yes. Write <code>SELECT … FROM index</code> and DB Connect sends it to Elastic <code>_sql</code>, OpenSearch <code>_plugins/_sql</code>, or the Open Distro endpoint on AWS Elasticsearch domains, whichever the cluster has. Kibana-style requests such as <code>GET /index/_search</code> with a JSON body work in the same editor.</p></details><details><summary>Does it work with AWS OpenSearch Service?</summary><p>Yes, for both AWS OpenSearch Service and older AWS Elasticsearch domains. Use the domain endpoint over HTTPS on port 443 rather than 9200; if the port or TLS setting is wrong, DB Connect shows a hint. Authentication is username and password or an API key, and an SSH tunnel through a bastion reaches domains inside a VPC.</p></details><details><summary>Is DB Connect a Kibana Dev Tools alternative?</summary><p>For querying and inspecting a cluster, yes: it has a console with endpoint and query-DSL autocomplete, SQL, document editing and a performance pane. It has no dashboards, visualizations or Discover, so if you live in those, keep Kibana or OpenSearch Dashboards for them.</p></details><details><summary>Is it safe to point at a production cluster?</summary><p>Read-only connections refuse writes, and production-tagged connections ask before every write, including <code>DELETE</code>, <code>PUT</code>, <code>_update_by_query</code>, <code>_delete_by_query</code>, task cancel and document edits. Credentials are encrypted, with the key in your OS keychain.</p></details><details><summary>Can Claude or Cursor query my Elasticsearch cluster?</summary><p>Yes, through DB Connect's local MCP server. It's off by default, listens on 127.0.0.1, needs a bearer token, and only reaches connections you allow-list. <code>list_tables</code>, <code>describe_table</code>, <code>run_query</code> (SQL or console), <code>explain_query</code>, <code>active_sessions</code> and <code>cluster_health</code> work on Elasticsearch connections; writes need a time-bounded grant you give from the desktop app.</p></details></div>
-        <div class="cta"><h2>Free. Native. No account.</h2><p style="color:var(--text-muted)">macOS (Intel + Apple Silicon) and Windows x64, about 35 MB. Also available via <code>brew install --cask shubhesh07/db-connect/db-connect</code>.</p>
+        <div class="cta"><h2>Free. Native. No account.</h2><p style="color:var(--text-muted)">macOS (Intel + Apple Silicon) and Windows x64. The download is about 35 MB on macOS and 20 MB on Windows. Also available via <code>brew install --cask shubhesh07/db-connect/db-connect</code>.</p>
             <div class="hero-buttons"><a href="index.html#download" class="btn btn-primary">All download options</a><a href="index.html#comparison" class="btn btn-secondary">How it compares</a></div></div>
     </div>
 </section>
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://github.com/shubhesh07" target="_blank" rel="noopener">Shubhesh Shukla</a> · <a href="https://github.com/shubhesh07/db-connect" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/shubhesh07/db-connect/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a> · <a href="https://github.com/shubhesh07/db-connect/releases" target="_blank" rel="noopener">Releases</a> · Free for personal and commercial use</p>

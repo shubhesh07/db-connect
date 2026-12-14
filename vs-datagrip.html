@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DB Connect vs DataGrip — Free DataGrip Alternative for MySQL, PostgreSQL, Redshift, DynamoDB & Redis</title>
+    <title>DB Connect vs DataGrip — Free DataGrip Alternative</title>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="description" content="Compare DB Connect vs DataGrip. DB Connect is a free, 18MB native database IDE that starts in under 2 seconds. Save $299/year with DynamoDB support, no telemetry, and no JVM overhead.">
+    <meta name="description" content="DB Connect vs DataGrip compared: price, download size, DynamoDB, EXPLAIN and MCP. DB Connect is free for commercial use and a 35 MB download.">
     <meta name="keywords" content="datagrip alternative, free datagrip, datagrip vs db connect, database ide, mysql gui, dynamodb client, redshift client, free database tool, jetbrains alternative">
     <meta name="author" content="Shubhesh Shukla">
 
     <!-- Open Graph -->
     <meta property="og:title" content="DB Connect vs DataGrip — Free, Faster Alternative">
-    <meta property="og:description" content="Save $299/year. DB Connect is a free, 18MB native database IDE with DynamoDB support, instant startup, and zero telemetry. Compare features side by side.">
+    <meta property="og:description" content="A fair comparison: DataGrip goes deeper on SQL refactoring; DB Connect is free for commercial use and a 35 MB download.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://shubhesh07.github.io/db-connect/vs-datagrip.html">
     <meta property="og:image" content="https://shubhesh07.github.io/db-connect/og-image.png">
@@ -22,7 +22,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="DB Connect vs DataGrip — Free, Faster Alternative">
-    <meta name="twitter:description" content="Save $299/year. DB Connect is a free, 18MB native database IDE with DynamoDB support, instant startup, and zero telemetry.">
+    <meta name="twitter:description" content="A fair comparison: DataGrip goes deeper on SQL refactoring; DB Connect is free for commercial use and a 35 MB download.">
     <meta name="twitter:image" content="https://shubhesh07.github.io/db-connect/og-image.png">
 
     <link rel="canonical" href="https://shubhesh07.github.io/db-connect/vs-datagrip.html">
@@ -115,10 +115,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -284,7 +284,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -293,6 +293,7 @@
             .comparison-table { font-size: 0.8rem; }
             .comparison-table th, .comparison-table td { padding: 10px 8px; }
         }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
@@ -308,11 +309,12 @@
         </div>
     </div>
 </nav>
+<main>
 
 <section class="hero">
     <div class="container">
         <h1>DB Connect vs <span class="highlight">DataGrip</span></h1>
-        <p>Save $299/year. Get a free, native database IDE that's 40x smaller and starts instantly &mdash; with DynamoDB support DataGrip doesn't have.</p>
+        <p>DataGrip is a deep SQL IDE that is free for non-commercial use. DB Connect is free at work too, is a 35 MB download, and lets you preview an UPDATE or DELETE before it lands.</p>
         <div class="hero-buttons">
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-macOS.dmg" class="btn btn-primary">Download for macOS</a>
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-Windows-Setup.exe" class="btn btn-secondary">Download for Windows</a>
@@ -327,23 +329,23 @@
         <div class="feature-grid">
             <div class="feature-card">
                 <div class="feature-icon">&#128176;</div>
-                <h3>Free Forever &mdash; Save $299/Year</h3>
-                <p>DataGrip costs $25/month or $299/year. DB Connect is completely free for personal and commercial use. No license keys, no subscriptions, no renewal surprises.</p>
+                <h3>Free for commercial use</h3>
+                <p>DataGrip is free for non-commercial use; using it at work needs a paid licence. DB Connect is free for both, with no licence key, trial or account.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">&#9889;</div>
-                <h3>40x Smaller, Instant Startup</h3>
-                <p>DB Connect is 18MB and opens in under 2 seconds. DataGrip installs at ~800MB and takes 10-30 seconds to load. No JVM overhead, no background indexing eating your RAM.</p>
+                <h3>A much smaller download</h3>
+                <p>DB Connect is a 35 MB download on macOS. DataGrip 2026.3 is about 1.3 GB, because it ships the full IntelliJ platform and its own Java runtime.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">&#128268;</div>
-                <h3>First-Class DynamoDB Support</h3>
-                <p>DataGrip has no DynamoDB support at all. DB Connect includes a visual scan/query builder, item editor, and GSI support for DynamoDB out of the box.</p>
+                <h3>DynamoDB with the cost shown</h3>
+                <p>Both tools connect to DynamoDB. DB Connect adds a visual Scan/Query builder and shows items returned, items scanned and capacity units used for every run.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">&#128274;</div>
-                <h3>Zero Telemetry, Full Privacy</h3>
-                <p>DataGrip collects usage analytics by default. DB Connect sends no telemetry whatsoever. Your queries, schemas, and connection details stay on your machine.</p>
+                <h3>No telemetry</h3>
+                <p>DB Connect sends no telemetry. Connection details, history and saved queries stay on your machine, and credentials are AES-256-GCM encrypted with the key in your OS keychain.</p>
             </div>
         </div>
     </div>
@@ -363,71 +365,62 @@
             <tbody>
                 <tr>
                     <td>Price</td>
-                    <td class="highlight-col"><strong>Free</strong></td>
-                    <td>$25/mo ($299/yr)</td>
+                    <td class="highlight-col"><strong>Free, including commercial use</strong></td>
+                    <td>Free for non-commercial use; paid for commercial use</td>
                 </tr>
                 <tr>
-                    <td>App Size</td>
-                    <td class="highlight-col"><strong>~18MB</strong></td>
-                    <td>~800MB</td>
-                </tr>
-                <tr>
-                    <td>Startup Time</td>
-                    <td class="highlight-col"><strong>&lt;2 seconds</strong></td>
-                    <td>10-30 seconds</td>
+                    <td>Download size (macOS)</td>
+                    <td class="highlight-col"><strong>35 MB</strong></td>
+                    <td>about 1,270 MB</td>
                 </tr>
                 <tr>
                     <td>Runtime</td>
-                    <td class="highlight-col"><strong>Native (Wails/Go)</strong></td>
-                    <td>Java / IntelliJ</td>
+                    <td class="highlight-col">Native (Go, system web view)</td>
+                    <td>Java (IntelliJ platform), bundled</td>
                 </tr>
                 <tr>
-                    <td>MySQL Support</td>
+                    <td>Engines</td>
+                    <td class="highlight-col">MySQL, PostgreSQL, Redshift, DynamoDB, Redis, MongoDB, Elasticsearch/OpenSearch, ClickHouse</td>
+                    <td>Many more, through JDBC drivers</td>
+                </tr>
+                <tr>
+                    <td>DynamoDB</td>
                     <td class="highlight-col"><span class="check">Yes</span></td>
                     <td><span class="check">Yes</span></td>
                 </tr>
                 <tr>
-                    <td>Redshift Support</td>
+                    <td>SSH tunnels</td>
                     <td class="highlight-col"><span class="check">Yes</span></td>
                     <td><span class="check">Yes</span></td>
                 </tr>
                 <tr>
-                    <td>DynamoDB Support</td>
-                    <td class="highlight-col"><span class="check">Yes</span></td>
-                    <td><span class="cross">No</span></td>
-                </tr>
-                <tr>
-                    <td>Encrypted Credentials</td>
-                    <td class="highlight-col"><span class="check">AES-256</span></td>
-                    <td><span class="check">Yes</span></td>
-                </tr>
-                <tr>
-                    <td>SSH Tunnels</td>
+                    <td>SQL autocomplete</td>
                     <td class="highlight-col"><span class="check">Yes</span></td>
                     <td><span class="check">Yes</span></td>
                 </tr>
                 <tr>
-                    <td>No Telemetry</td>
-                    <td class="highlight-col"><span class="check">Yes</span></td>
-                    <td><span class="cross">No</span></td>
-                </tr>
-                <tr>
-                    <td>SQL Autocomplete</td>
+                    <td>Visual EXPLAIN</td>
                     <td class="highlight-col"><span class="check">Yes</span></td>
                     <td><span class="check">Yes</span></td>
                 </tr>
                 <tr>
-                    <td>EXPLAIN Visualization</td>
-                    <td class="highlight-col"><span class="check">Yes</span></td>
-                    <td><span class="check">Yes</span></td>
+                    <td>Local MCP server for AI tools</td>
+                    <td class="highlight-col">Yes: off by default, connections allow-listed, writes need a time-limited grant</td>
+                    <td>Yes, built in since 2025.2</td>
                 </tr>
                 <tr>
-                    <td>JVM Required</td>
-                    <td class="highlight-col"><span class="check">No</span></td>
-                    <td><span class="cross">Yes</span></td>
+                    <td>Refactoring and code inspections</td>
+                    <td class="highlight-col">Linting only</td>
+                    <td>Yes, its main strength</td>
+                </tr>
+                <tr>
+                    <td>Linux</td>
+                    <td class="highlight-col"><span class="cross">No</span></td>
+                    <td><span class="check">Yes</span></td>
                 </tr>
             </tbody>
         </table>
+        <p style="margin-top:16px;font-size:0.8rem;color:var(--text-muted)">Checked against vendor documentation and the macOS Apple Silicon downloads on 14 December 2026. DB Connect is about 35 MB to download on macOS (20 MB on Windows) and about 105 MB installed. Something out of date? <a href="https://github.com/shubhesh07/db-connect/issues" style="color:var(--accent);text-decoration:underline">Open an issue</a>.</p>
     </div>
 </section>
 
@@ -441,9 +434,9 @@
                 <p>macOS 11.0 (Big Sur) or later<br>Intel & Apple Silicon</p>
                 <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-macOS.dmg" class="btn btn-primary">Download .dmg</a>
                 <div class="macos-warning">
-                    <strong>After installing, run this in Terminal:</strong>
-                    <code>xattr -cr /Applications/DBConnect.app</code>
-                    <br>macOS blocks unsigned apps &mdash; without this command, you'll see <em>"DBConnect is damaged and can't be opened"</em>. One-time fix.
+                    <strong>Easiest install (no macOS warning):</strong>
+                    <code>brew install --cask shubhesh07/db-connect/db-connect</code>
+                    <br>The app is not signed with an Apple certificate yet, so macOS warns if you open a downloaded .dmg directly. If that happens, run the <em>install-mac.sh</em> script inside the .dmg.
                 </div>
             </div>
             <div class="download-card">
@@ -455,6 +448,7 @@
     </div>
 </section>
 
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://linkedin.com/in/shubheshshukla7">Shubhesh Shukla</a> &middot; <a href="https://github.com/shubhesh07/db-connect">GitHub</a> &middot; Free for personal and commercial use</p>

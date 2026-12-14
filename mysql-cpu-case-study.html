@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How I cut a production MySQL server from 90% to 30% CPU — without dropping a feature</title>
-    <meta name="description" content="A first-person account of taking a production e-commerce MySQL server from about 90% to about 30% CPU over four months without removing a feature, using DB Connect&#x27;s Performance pane and EXPLAIN tooling, plus the steps to try on your own server.">
+    <meta name="description" content="How a production e-commerce MySQL server went from about 90% to 30% CPU in four months without removing a feature, and the steps to try on your own server.">
     <meta name="keywords" content="mysql high cpu, reduce mysql cpu usage, mysql full table scan, mysql explain analyze, mysql index tuning, mysql idle in transaction, mysql invisible index, mysql performance tuning">
     <link rel="canonical" href="https://shubhesh07.github.io/db-connect/mysql-cpu-case-study.html">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -108,10 +108,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -401,7 +401,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -484,6 +484,7 @@
         .article ol, .article ul { padding-left: 22px; margin-bottom: 14px; }
         .try { margin: 40px 0; padding: 22px 24px; background: var(--surface); border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 12px; }
         .try h2 { margin-top: 0; }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .page code { overflow-wrap: anywhere; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
@@ -507,6 +508,7 @@
         </div>
     </div>
 </nav>
+<main>
 <section class="page">
     <div class="container">
         <article class="article">
@@ -519,14 +521,14 @@
         <h2>1. Start with rates, not counters</h2>
         <p>Performance → Overview samples the server every five seconds and shows each value as a real rate over real elapsed time. Queries per second are split into reads, writes and prepared statements, next to rows read, full table scans, unindexed joins, threads running and row lock waits. A health strip at the top says in plain words what looks wrong and which tab to open next.</p>
         <p>The tiles that matter most for CPU are rows read and full table scans. A server can handle the same number of queries per second while reading a small fraction of the rows, and that difference is mostly where CPU goes.</p>
-        <div class="shot"><img src="screenshots/mysql-overview.png" alt="DB Connect MySQL Performance Overview with health findings for row lock waits and full table scans, and tiles for queries per second, threads running, buffer pool hit rate, slow queries, full table scans, rows read, temp tables on disk, row lock waits, network, new connections and uptime" width="2000" height="1166" loading="lazy"></div>
+        <div class="shot"><img src="screenshots/mysql-overview.webp" alt="DB Connect MySQL Performance Overview with health findings for row lock waits and full table scans, and tiles for queries per second, threads running, buffer pool hit rate, slow queries, full table scans, rows read, temp tables on disk, row lock waits, network, new connections and uptime" width="2000" height="1166" loading="lazy"></div>
 
         <h2>2. Click the full-table-scan tile</h2>
         <p>That tile opens a list of the statement digests that ran without a usable index. Expand one and you see who runs it (user@host), a sample statement, and a button that copies it into the editor for EXPLAIN. Knowing who runs a query matters as much as the query itself, because it tells you which service owns it. In my case the honest answer to "do we need this query?" was always yes, which is why nothing was cut.</p>
 
         <h2>3. Read the plan, then measure it</h2>
         <p>EXPLAIN shows the access type, the key the optimizer picked and how many rows it expects to examine. <code>ALL</code> on a large table is the usual suspect. EXPLAIN ANALYZE, on MySQL 8.0.18 and later, actually runs the statement and reports measured time, actual rows and loops for each operator, which is where estimates and reality part ways. Because it runs the query, I used it on a replica or at quiet times.</p>
-        <div class="shot"><img src="screenshots/explain-analyze.png" alt="DB Connect query editor with the Explain tab showing an EXPLAIN ANALYZE plan, execution time and a warning about sequential scans (PostgreSQL connection shown; MySQL 8.0.18+ uses the same Analyze button)" width="2000" height="906" loading="lazy"></div>
+        <div class="shot"><img src="screenshots/explain-analyze.webp" alt="DB Connect query editor with the Explain tab showing an EXPLAIN ANALYZE plan, execution time and a warning about sequential scans (PostgreSQL connection shown; MySQL 8.0.18+ uses the same Analyze button)" width="2000" height="906" loading="lazy"></div>
 
         <h2>4. Design the index, and try it before you commit to it</h2>
         <p>The Index Manager shows the indexes a table already has, including functional and prefix ones, so you can extend an existing index instead of piling on a near-duplicate. Every index costs something on writes, so I aimed for the fewest indexes that fixed the most digests. Building an index on a big table is real work for the server, so schedule it for a quiet window.</p>
@@ -558,6 +560,7 @@
         <div class="faq"><h2>Frequently asked</h2><details><summary>How do I reduce high CPU usage on MySQL?</summary><p>Find the statements that read far more rows than they return, usually full table scans and unindexed joins, and give them an index they can use. Then make sure no session sits idle inside an open transaction while holding locks. Measure rows read per second before and after each change.</p></details><details><summary>How do I find queries that don't use an index in MySQL?</summary><p>performance_schema records statement digests along with whether they used an index. In DB Connect, clicking the full-table-scan tile in Performance → Overview lists those digests, who runs them and a sample statement you can send to EXPLAIN.</p></details><details><summary>What is the difference between EXPLAIN and EXPLAIN ANALYZE in MySQL?</summary><p>EXPLAIN shows the optimizer's plan and estimates without running the query. EXPLAIN ANALYZE (MySQL 8.0.18+) actually runs it and reports measured time, actual rows and loops for each operator, so run it on a replica or at a quiet time.</p></details><details><summary>What does 'idle in transaction' mean in MySQL?</summary><p>A session that opened a transaction and then went quiet without committing. It looks idle in the process list, but it keeps holding row locks and undo history, which slows other writers and purge.</p></details><details><summary>What is an invisible index in MySQL?</summary><p>An index the optimizer ignores unless a session turns on use_invisible_indexes. You can build one, test plans against it in your own session, and only then make it visible to all traffic.</p></details><details><summary>Do I need DB Connect to do this?</summary><p>No. Everything here comes from performance_schema, EXPLAIN and the process list, which you can query by hand. DB Connect puts them one click apart, which is what made the work fit into a normal day.</p></details></div>
     </div>
 </section>
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://github.com/shubhesh07" target="_blank" rel="noopener">Shubhesh Shukla</a> · <a href="https://github.com/shubhesh07/db-connect" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/shubhesh07/db-connect/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a> · <a href="https://github.com/shubhesh07/db-connect/releases" target="_blank" rel="noopener">Releases</a> · Free for personal and commercial use</p>

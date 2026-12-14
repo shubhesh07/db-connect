@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="description" content="DB Connect vs pgAdmin 4: both free. pgAdmin is the complete open-source PostgreSQL admin tool; DB Connect is a ~35 MB native client with activity, blocking, pg_stat_statements and index-advisor views, plus MySQL, Redshift, DynamoDB, Redis, MongoDB and Elasticsearch/OpenSearch.">
+    <meta name="description" content="DB Connect vs pgAdmin 4, both free. pgAdmin is the complete admin tool; DB Connect is a native client focused on querying and tuning PostgreSQL.">
     <meta name="keywords" content="pgadmin alternative, pgadmin 4 alternative, free postgresql client, postgres gui mac, postgresql client windows, pgadmin vs db connect, pg_stat_statements gui, postgres index advisor">
     <meta name="author" content="Shubhesh Shukla">
 
@@ -27,7 +27,7 @@
 
     <link rel="canonical" href="https://shubhesh07.github.io/db-connect/vs-pgadmin.html">
 
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a faster alternative to pgAdmin?", "acceptedAnswer": {"@type": "Answer", "text": "If you mainly query and tune PostgreSQL, DB Connect is a free native desktop client of about 35 MB that opens straight to your connections, without a local web server behind the UI. pgAdmin remains the more complete administration tool."}}, {"@type": "Question", "name": "Is there a free PostgreSQL GUI for Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. pgAdmin 4 and DB Connect are both free on macOS. DB Connect ships as a universal binary for Apple Silicon and Intel, and also runs on Windows."}}, {"@type": "Question", "name": "Does DB Connect work with Amazon RDS and Aurora PostgreSQL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add them as PostgreSQL connections; RDS IAM authentication and custom SSL certificates are supported, and the performance pane works against them."}}, {"@type": "Question", "name": "Does DB Connect show pg_stat_statements?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. When the pg_stat_statements extension is installed, the PostgreSQL performance pane lists the top statements, alongside activity, blocking, an index advisor and vacuum/bloat views."}}, {"@type": "Question", "name": "Can DB Connect back up and restore a PostgreSQL database?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it runs pg_dump and restore from the app. For scheduled jobs and maintenance tasks such as REINDEX, pgAdmin with pgAgent is the better fit."}}, {"@type": "Question", "name": "Can I use DB Connect with Amazon Redshift too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Redshift provisioned and serverless are supported, with SYS views, WLM, load errors, a COPY/UNLOAD builder and a DISTSTYLE/SORTKEY designer. pgAdmin does not target Redshift."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a faster alternative to pgAdmin?", "acceptedAnswer": {"@type": "Answer", "text": "If you mainly query and tune PostgreSQL, DB Connect is a free native desktop client, a 35 MB download, that opens straight to your connections, without a local web server behind the UI. pgAdmin remains the more complete administration tool."}}, {"@type": "Question", "name": "Is there a free PostgreSQL GUI for Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. pgAdmin 4 and DB Connect are both free on macOS. DB Connect ships as a universal binary for Apple Silicon and Intel, and also runs on Windows."}}, {"@type": "Question", "name": "Does DB Connect work with Amazon RDS and Aurora PostgreSQL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add them as PostgreSQL connections; RDS IAM authentication and custom SSL certificates are supported, and the performance pane works against them."}}, {"@type": "Question", "name": "Does DB Connect show pg_stat_statements?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. When the pg_stat_statements extension is installed, the PostgreSQL performance pane lists the top statements, alongside activity, blocking, an index advisor and vacuum/bloat views."}}, {"@type": "Question", "name": "Can DB Connect back up and restore a PostgreSQL database?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it runs pg_dump and restore from the app. For scheduled jobs and maintenance tasks such as REINDEX, pgAdmin with pgAgent is the better fit."}}, {"@type": "Question", "name": "Can I use DB Connect with Amazon Redshift too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Redshift provisioned and serverless are supported, with SYS views, WLM, load errors, a COPY/UNLOAD builder and a DISTSTYLE/SORTKEY designer. pgAdmin does not target Redshift."}}]}</script>
 
     <style>
         :root {
@@ -117,10 +117,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -301,7 +301,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -310,6 +310,7 @@
             .comparison-table { font-size: 0.8rem; }
             .comparison-table th, .comparison-table td { padding: 10px 8px; }
         }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
@@ -325,17 +326,18 @@
         </div>
     </div>
 </nav>
+<main>
 
 <section class="hero">
     <div class="container">
         <h1>DB Connect vs <span class="highlight">pgAdmin 4</span></h1>
-        <p>Both are free. pgAdmin 4 is the PostgreSQL community's complete administration tool. DB Connect is a ~35 MB native client focused on querying and tuning Postgres &mdash; and six other engines from the same window.</p>
+        <p>Both are free. pgAdmin 4 is the PostgreSQL community's complete administration tool. DB Connect is a native client with a 35 MB download, focused on querying and tuning Postgres &mdash; and six other engines from the same window.</p>
         <div class="hero-buttons">
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-macOS.dmg" class="btn btn-primary">Download for macOS</a>
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-Windows-Setup.exe" class="btn btn-secondary">Download for Windows</a>
         </div>
         <div class="badge">Free forever. No account. No telemetry.</div>
-        <div class="shot"><img src="screenshots/hero-sql.png" alt="DB Connect desktop database client: sidebar grouped by engine, SQL editor with autocomplete, results grid" width="2000" height="906"></div>
+        <div class="shot"><img src="screenshots/hero-sql.webp" alt="DB Connect desktop database client: sidebar grouped by engine, SQL editor with autocomplete, results grid" width="2000" height="906"></div>
     </div>
 </section>
 
@@ -464,7 +466,7 @@
             <div class="feature-card">
                 <div class="feature-icon">&#9889;</div>
                 <h3>Native and quick to open</h3>
-                <p>A ~35 MB native app that opens straight to your connections &mdash; no local Python web server behind the UI.</p>
+                <p>A native app with a 35 MB download that opens straight to your connections &mdash; no local Python web server behind the UI.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">&#128200;</div>
@@ -515,7 +517,7 @@
 <section class="faq" id="faq">
     <div class="container">
         <h2>Frequently asked</h2>
-        <details><summary>Is there a faster alternative to pgAdmin?</summary><p>If you mainly query and tune PostgreSQL, DB Connect is a free native desktop client of about 35 MB that opens straight to your connections, without a local web server behind the UI. pgAdmin remains the more complete administration tool.</p></details>
+        <details><summary>Is there a faster alternative to pgAdmin?</summary><p>If you mainly query and tune PostgreSQL, DB Connect is a free native desktop client, a 35 MB download, that opens straight to your connections, without a local web server behind the UI. pgAdmin remains the more complete administration tool.</p></details>
         <details><summary>Is there a free PostgreSQL GUI for Mac?</summary><p>Yes. pgAdmin 4 and DB Connect are both free on macOS. DB Connect ships as a universal binary for Apple Silicon and Intel, and also runs on Windows.</p></details>
         <details><summary>Does DB Connect work with Amazon RDS and Aurora PostgreSQL?</summary><p>Yes. Add them as PostgreSQL connections; RDS IAM authentication and custom SSL certificates are supported, and the performance pane works against them.</p></details>
         <details><summary>Does DB Connect show pg_stat_statements?</summary><p>Yes. When the pg_stat_statements extension is installed, the PostgreSQL performance pane lists the top statements, alongside activity, blocking, an index advisor and vacuum/bloat views.</p></details>
@@ -549,6 +551,7 @@
     </div>
 </section>
 
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://linkedin.com/in/shubheshshukla7">Shubhesh Shukla</a> &middot; <a href="https://github.com/shubhesh07/db-connect">GitHub</a> &middot; Free for personal and commercial use</p>

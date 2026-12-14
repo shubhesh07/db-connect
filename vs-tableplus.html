@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DB Connect vs TablePlus — Free TablePlus Alternative for MySQL, PostgreSQL, Redshift, DynamoDB & Redis</title>
+    <title>DB Connect vs TablePlus — Free TablePlus Alternative</title>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="description" content="Compare DB Connect vs TablePlus. DB Connect is completely free with no device limits, lighter weight at 18MB, and offers comparable features for MySQL, PostgreSQL, Redshift, DynamoDB & Redis.">
+    <meta name="description" content="DB Connect vs TablePlus: both are native database clients. DB Connect is free with no tab, window or device limits and adds dry-run writes and performance panes.">
     <meta name="keywords" content="tableplus alternative, free tableplus, tableplus vs db connect, database ide, mysql gui, dynamodb client, redshift client, free database tool, native database client">
     <meta name="author" content="Shubhesh Shukla">
 
     <!-- Open Graph -->
     <meta property="og:title" content="DB Connect vs TablePlus — Free Alternative, No Device Limits">
-    <meta property="og:description" content="DB Connect is a completely free native database IDE. No $89 license, no device limits. Compare features with TablePlus side by side.">
+    <meta property="og:description" content="Both are native. DB Connect is free with no tab, window or device limits, and adds dry-run writes and performance panes.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://shubhesh07.github.io/db-connect/vs-tableplus.html">
     <meta property="og:image" content="https://shubhesh07.github.io/db-connect/og-image.png">
@@ -22,7 +22,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="DB Connect vs TablePlus — Free Alternative, No Device Limits">
-    <meta name="twitter:description" content="DB Connect is a completely free native database IDE. No $89 license, no device limits. Compare features with TablePlus side by side.">
+    <meta name="twitter:description" content="Both are native. DB Connect is free with no tab, window or device limits, and adds dry-run writes and performance panes.">
     <meta name="twitter:image" content="https://shubhesh07.github.io/db-connect/og-image.png">
 
     <link rel="canonical" href="https://shubhesh07.github.io/db-connect/vs-tableplus.html">
@@ -115,10 +115,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -284,7 +284,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -293,6 +293,7 @@
             .comparison-table { font-size: 0.8rem; }
             .comparison-table th, .comparison-table td { padding: 10px 8px; }
         }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
@@ -308,11 +309,12 @@
         </div>
     </div>
 </nav>
+<main>
 
 <section class="hero">
     <div class="container">
         <h1>DB Connect vs <span class="highlight">TablePlus</span></h1>
-        <p>Comparable native performance, completely free. No $89 license fee, no per-device limits, no restrictions on features.</p>
+        <p>TablePlus is a polished native client with a limited free version. DB Connect is completely free, with no limit on tabs, windows or devices.</p>
         <div class="hero-buttons">
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-macOS.dmg" class="btn btn-primary">Download for macOS</a>
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-Windows-Setup.exe" class="btn btn-secondary">Download for Windows</a>
@@ -327,23 +329,23 @@
         <div class="feature-grid">
             <div class="feature-card">
                 <div class="feature-icon">&#128176;</div>
-                <h3>Completely Free &mdash; No License Required</h3>
-                <p>TablePlus costs $89 per device for a lifetime license. DB Connect is free for personal and commercial use on every device you own. No license keys, no activation limits.</p>
+                <h3>Free, with no limits</h3>
+                <p>The free version of TablePlus allows two tabs, two windows and two advanced filters; a licence is $99 for one device. DB Connect is free for personal and commercial use on every machine you own.</p>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">&#128190;</div>
-                <h3>Even Lighter Weight</h3>
-                <p>DB Connect is just 18MB compared to TablePlus at ~80MB. Built with Wails and Go for a minimal footprint and efficient memory usage.</p>
+                <div class="feature-icon">&#9889;</div>
+                <h3>Preview writes first</h3>
+                <p>Run an UPDATE or DELETE as a dry run on MySQL or PostgreSQL, see the rows before and after, then decide whether to apply it.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">&#128268;</div>
-                <h3>Open Download, No Gating</h3>
-                <p>Download and use immediately. No account creation, no trial period, no feature gates. The full app is available from day one with no strings attached.</p>
+                <h3>Performance panes built in</h3>
+                <p>See slow queries, live sessions, locks and index health for MySQL, with similar panes for PostgreSQL, Redshift, Redis, MongoDB, Elasticsearch and ClickHouse.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">&#128274;</div>
-                <h3>Zero Telemetry, Full Encryption</h3>
-                <p>DB Connect sends no telemetry or analytics. Credentials are encrypted with AES-256-GCM and stored in your OS keychain. Your data stays private.</p>
+                <h3>No telemetry</h3>
+                <p>DB Connect sends no telemetry. Connection details, history and saved queries stay on your machine, and credentials are AES-256-GCM encrypted with the key in your OS keychain.</p>
             </div>
         </div>
     </div>
@@ -364,75 +366,56 @@
                 <tr>
                     <td>Price</td>
                     <td class="highlight-col"><strong>Free</strong></td>
-                    <td>$89 per device</td>
+                    <td>Limited free version; $99 for 1 device, $129 for 2</td>
                 </tr>
                 <tr>
-                    <td>Device Limits</td>
-                    <td class="highlight-col"><strong>Unlimited</strong></td>
-                    <td>1 per license</td>
+                    <td>Open tabs and windows</td>
+                    <td class="highlight-col">Unlimited</td>
+                    <td>2 tabs and 2 windows in the free version</td>
                 </tr>
                 <tr>
-                    <td>App Size</td>
-                    <td class="highlight-col"><strong>~18MB</strong></td>
-                    <td>~80MB</td>
-                </tr>
-                <tr>
-                    <td>Startup Time</td>
-                    <td class="highlight-col"><strong>&lt;2 seconds</strong></td>
-                    <td>&lt;3 seconds</td>
+                    <td>Download size (macOS)</td>
+                    <td class="highlight-col"><strong>35 MB</strong></td>
+                    <td>about 165 MB</td>
                 </tr>
                 <tr>
                     <td>Runtime</td>
-                    <td class="highlight-col"><strong>Native (Wails/Go)</strong></td>
+                    <td class="highlight-col">Native (Go, system web view)</td>
                     <td>Native</td>
                 </tr>
                 <tr>
-                    <td>MySQL Support</td>
+                    <td>Engines</td>
+                    <td class="highlight-col">MySQL, PostgreSQL, Redshift, DynamoDB, Redis, MongoDB, Elasticsearch/OpenSearch, ClickHouse</td>
+                    <td>Many more relational databases, plus Redis, MongoDB and DynamoDB</td>
+                </tr>
+                <tr>
+                    <td>DynamoDB</td>
                     <td class="highlight-col"><span class="check">Yes</span></td>
                     <td><span class="check">Yes</span></td>
                 </tr>
                 <tr>
-                    <td>Redshift Support</td>
+                    <td>Redshift</td>
                     <td class="highlight-col"><span class="check">Yes</span></td>
                     <td><span class="check">Yes</span></td>
                 </tr>
                 <tr>
-                    <td>DynamoDB Support</td>
+                    <td>SSH tunnels</td>
                     <td class="highlight-col"><span class="check">Yes</span></td>
                     <td><span class="check">Yes</span></td>
                 </tr>
                 <tr>
-                    <td>Encrypted Credentials</td>
-                    <td class="highlight-col"><span class="check">AES-256</span></td>
-                    <td><span class="check">Yes</span></td>
-                </tr>
-                <tr>
-                    <td>SSH Tunnels</td>
+                    <td>SQL autocomplete</td>
                     <td class="highlight-col"><span class="check">Yes</span></td>
                     <td><span class="check">Yes</span></td>
                 </tr>
                 <tr>
-                    <td>No Telemetry</td>
-                    <td class="highlight-col"><span class="check">Yes</span></td>
-                    <td><span class="cross">No</span></td>
-                </tr>
-                <tr>
-                    <td>SQL Autocomplete</td>
-                    <td class="highlight-col"><span class="check">Yes</span></td>
+                    <td>Linux and iOS</td>
+                    <td class="highlight-col"><span class="cross">No</span></td>
                     <td><span class="check">Yes</span></td>
-                </tr>
-                <tr>
-                    <td>EXPLAIN Visualization</td>
-                    <td class="highlight-col"><span class="check">Yes</span></td>
-                    <td><span class="check">Yes</span></td>
-                </tr>
-                <tr>
-                    <td>Account Required</td>
-                    <td class="highlight-col"><span class="check">No</span></td>
-                    <td><span class="cross">Yes (for license)</span></td>
                 </tr>
             </tbody>
         </table>
+        <p style="margin-top:16px;font-size:0.8rem;color:var(--text-muted)">Checked against vendor documentation and the macOS Apple Silicon downloads on 14 December 2026. DB Connect is about 35 MB to download on macOS (20 MB on Windows) and about 105 MB installed. Something out of date? <a href="https://github.com/shubhesh07/db-connect/issues" style="color:var(--accent);text-decoration:underline">Open an issue</a>.</p>
     </div>
 </section>
 
@@ -446,9 +429,9 @@
                 <p>macOS 11.0 (Big Sur) or later<br>Intel & Apple Silicon</p>
                 <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-macOS.dmg" class="btn btn-primary">Download .dmg</a>
                 <div class="macos-warning">
-                    <strong>After installing, run this in Terminal:</strong>
-                    <code>xattr -cr /Applications/DBConnect.app</code>
-                    <br>macOS blocks unsigned apps &mdash; without this command, you'll see <em>"DBConnect is damaged and can't be opened"</em>. One-time fix.
+                    <strong>Easiest install (no macOS warning):</strong>
+                    <code>brew install --cask shubhesh07/db-connect/db-connect</code>
+                    <br>The app is not signed with an Apple certificate yet, so macOS warns if you open a downloaded .dmg directly. If that happens, run the <em>install-mac.sh</em> script inside the .dmg.
                 </div>
             </div>
             <div class="download-card">
@@ -460,6 +443,7 @@
     </div>
 </section>
 
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://linkedin.com/in/shubheshshukla7">Shubhesh Shukla</a> &middot; <a href="https://github.com/shubhesh07/db-connect">GitHub</a> &middot; Free for personal and commercial use</p>

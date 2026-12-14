@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="description" content="DB Connect vs MySQL Workbench: both are free. Workbench leads on EER modelling, migration and server admin; DB Connect adds dry-run writes, a MySQL performance drill-down, an index advisor and six more engines in a ~35 MB native app.">
+    <meta name="description" content="DB Connect vs MySQL Workbench, both free. Workbench leads on modelling and server admin; DB Connect adds dry-run writes, query tuning and seven more engines.">
     <meta name="keywords" content="mysql workbench alternative, free mysql workbench alternative, mysql workbench vs db connect, mysql gui mac, mysql client windows, mariadb gui, aurora mysql client, mysql performance dashboard, visual explain mysql">
     <meta name="author" content="Shubhesh Shukla">
 
@@ -124,10 +124,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -308,7 +308,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -317,6 +317,7 @@
             .comparison-table { font-size: 0.8rem; }
             .comparison-table th, .comparison-table td { padding: 10px 8px; }
         }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
@@ -332,17 +333,18 @@
         </div>
     </div>
 </nav>
+<main>
 
 <section class="hero">
     <div class="container">
         <h1>DB Connect vs <span class="highlight">MySQL Workbench</span></h1>
-        <p>Both are free. MySQL Workbench is Oracle's official MySQL design and administration tool. DB Connect is a ~35 MB native client for everyday querying, tuning and safe writes &mdash; on MySQL and MariaDB plus six more engines.</p>
+        <p>Both are free. MySQL Workbench is Oracle's official MySQL design and administration tool. DB Connect is a native client with a 35 MB download, for everyday querying, tuning and safe writes &mdash; on MySQL and MariaDB plus six more engines.</p>
         <div class="hero-buttons">
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-macOS.dmg" class="btn btn-primary">Download for macOS</a>
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-Windows-Setup.exe" class="btn btn-secondary">Download for Windows</a>
         </div>
         <div class="badge">Free forever. No account. No telemetry.</div>
-        <div class="shot"><img src="screenshots/mysql-overview.png" alt="DB Connect MySQL Performance Overview: health findings and tiles for queries per second, threads running, buffer pool hit rate, slow queries and full table scans" width="2000" height="1166"></div>
+        <div class="shot"><img src="screenshots/mysql-overview.webp" alt="DB Connect MySQL Performance Overview: health findings and tiles for queries per second, threads running, buffer pool hit rate, slow queries and full table scans" width="2000" height="1166"></div>
     </div>
 </section>
 
@@ -496,7 +498,7 @@
             <div class="feature-card">
                 <div class="feature-icon">&#128274;</div>
                 <h3>Light and private</h3>
-                <p>A ~35 MB native app (Go + Wails). No account, no telemetry; credentials are AES-256-GCM encrypted with the key in your OS keychain.</p>
+                <p>A native app with a 35 MB download (Go + Wails). No account, no telemetry; credentials are AES-256-GCM encrypted with the key in your OS keychain.</p>
             </div>
         </div>
     </div>
@@ -555,6 +557,7 @@
     </div>
 </section>
 
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://linkedin.com/in/shubheshshukla7">Shubhesh Shukla</a> &middot; <a href="https://github.com/shubhesh07/db-connect">GitHub</a> &middot; Free for personal and commercial use</p>

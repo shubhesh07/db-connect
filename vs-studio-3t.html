@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="description" content="Looking for a free Studio 3T alternative? DB Connect queries MongoDB with SQL or mongosh syntax, with a document editor, pipeline builder, explain, indexes and import/export, in a free native app that also covers MySQL, PostgreSQL, Redshift, DynamoDB, Redis and Elasticsearch/OpenSearch.">
+    <meta name="description" content="A free Studio 3T alternative: query MongoDB with SQL or mongosh syntax, edit documents, build pipelines, and manage indexes and import/export in a native app.">
     <meta name="keywords" content="studio 3t alternative, free studio 3t alternative, is studio 3t free, sql query mongodb, mongodb gui, mongodb client mac, mongodb client windows, studio 3t vs db connect">
     <meta name="author" content="Shubhesh Shukla">
 
@@ -117,10 +117,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -301,7 +301,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -310,6 +310,7 @@
             .comparison-table { font-size: 0.8rem; }
             .comparison-table th, .comparison-table td { padding: 10px 8px; }
         }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
@@ -325,6 +326,7 @@
         </div>
     </div>
 </nav>
+<main>
 
 <section class="hero">
     <div class="container">
@@ -335,7 +337,7 @@
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-Windows-Setup.exe" class="btn btn-secondary">Download for Windows</a>
         </div>
         <div class="badge">Free forever. No subscription. No account.</div>
-        <div class="shot"><img src="screenshots/hero-sql.png" alt="DB Connect desktop database client: sidebar grouped by engine, SQL editor with autocomplete, results grid" width="2000" height="906"></div>
+        <div class="shot"><img src="screenshots/hero-sql.webp" alt="DB Connect desktop database client: sidebar grouped by engine, SQL editor with autocomplete, results grid" width="2000" height="906"></div>
     </div>
 </section>
 
@@ -484,7 +486,7 @@
             <div class="feature-card">
                 <div class="feature-icon">&#128274;</div>
                 <h3>Light and private</h3>
-                <p>A ~35 MB native app (Go + Wails), not Electron. No account, no telemetry; credentials are AES-256-GCM encrypted with the key in your OS keychain.</p>
+                <p>A native app with a 35 MB download (Go + Wails), not Electron. No account, no telemetry; credentials are AES-256-GCM encrypted with the key in your OS keychain.</p>
             </div>
         </div>
     </div>
@@ -544,6 +546,7 @@
     </div>
 </section>
 
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://linkedin.com/in/shubheshshukla7">Shubhesh Shukla</a> &middot; <a href="https://github.com/shubhesh07/db-connect">GitHub</a> &middot; Free for personal and commercial use</p>

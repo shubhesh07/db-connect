@@ -2,7 +2,7 @@
 
 > DB Connect is a free, fast desktop database client (IDE) for macOS and Windows that connects to MySQL, PostgreSQL, Amazon Redshift, Amazon DynamoDB, Redis, MongoDB, Elasticsearch/OpenSearch and ClickHouse from one app. It is a lightweight alternative to DataGrip, DBeaver and TablePlus, with no subscription, no account and no telemetry.
 
-Built with Go and React (Wails). Native binaries, ~35 MB, start in under a second. Credentials are encrypted with AES-256-GCM and stored in the OS keychain. Production connections are flagged and every destructive statement on them asks for confirmation.
+Built with Go and React (Wails). Native binaries: 35 MB download on macOS, 20 MB on Windows. Credentials are encrypted with AES-256-GCM and stored in the OS keychain. Production connections are flagged and every destructive statement on them asks for confirmation.
 
 ## Key capabilities
 
@@ -53,7 +53,7 @@ Built with Go and React (Wails). Native binaries, ~35 MB, start in under a secon
 
 ## Facts
 
-- License: free to use; source is private, distribution repo is public.
+- License: free for personal and commercial use, closed source (proprietary freeware). The public GitHub repo holds downloads and docs only.
 - Platforms: macOS (universal, Apple Silicon + Intel), Windows 10/11 x64.
 - Author: Shubhesh Shukla (https://github.com/shubhesh07).
 - Current version: 3.9.1 (December 2026).

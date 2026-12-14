@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DB Connect — Free Database IDE for MySQL, PostgreSQL, Redshift, DynamoDB, Redis, MongoDB & Elasticsearch</title>
+    <title>DB Connect — Free Database Client for MySQL, Postgres, DynamoDB</title>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="description" content="DB Connect is a free, fast desktop database client for MySQL, PostgreSQL, Amazon Redshift, DynamoDB, Redis, MongoDB, Elasticsearch/OpenSearch and ClickHouse. SQL editor with autocomplete, schema browser, SSH tunnels. Alternative to DataGrip, DBeaver, TablePlus.">
+    <meta name="description" content="Free desktop database client for MySQL, PostgreSQL, Redshift, DynamoDB, Redis, MongoDB, Elasticsearch and ClickHouse. For macOS and Windows, with no account.">
     <meta name="keywords" content="database client, mysql gui, postgresql gui, postgres client, dynamodb client, redshift client, sql editor, free database tool, database ide, mysql client, ddb client, aws database tool, datagrip alternative, dbeaver alternative, tableplus alternative, mongodb gui, mongodb client, redis gui, redis client, ddb gui, dynamodb gui, pg client, postgres gui, mysql workbench alternative, sequel ace alternative, pgadmin alternative, redisinsight alternative, nosql workbench alternative, dynobase alternative, mongodb compass alternative, studio 3t alternative, ai sql assistant, mcp server database, aurora mysql client, rds client, mariadb gui, elasticsearch client, opensearch client, elasticsearch gui, opensearch gui, kibana dev tools alternative, elasticvue alternative, clickhouse client, clickhouse gui, clickhouse ide, tabix alternative">
     <meta name="author" content="Shubhesh Shukla">
     <meta name="google-site-verification" content="_PESYTJNW-CfStYVJBKhisxCNNc4m8ze4ZcXOz6YB4g" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="DB Connect — Free Database IDE">
     <meta property="og:description" content="Fast, lightweight desktop database client for MySQL, PostgreSQL, Redshift, DynamoDB, Redis, MongoDB, Elasticsearch/OpenSearch & ClickHouse. Free for macOS and Windows.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://shubhesh07.github.io/db-connect">
+    <meta property="og:url" content="https://shubhesh07.github.io/db-connect/">
     <meta property="og:image" content="https://shubhesh07.github.io/db-connect/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
     <meta name="twitter:description" content="Fast, lightweight desktop database client for MySQL, PostgreSQL, Redshift, DynamoDB, Redis, MongoDB, Elasticsearch/OpenSearch & ClickHouse. Free for macOS and Windows.">
     <meta name="twitter:image" content="https://shubhesh07.github.io/db-connect/og-image.png">
 
-    <link rel="canonical" href="https://shubhesh07.github.io/db-connect">
+    <link rel="canonical" href="https://shubhesh07.github.io/db-connect/">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -56,7 +56,7 @@
       "downloadUrl": "https://github.com/shubhesh07/db-connect/releases/latest",
       "screenshot": "https://shubhesh07.github.io/db-connect/og-image.png",
       "softwareVersion": "3.9.1",
-      "url": "https://shubhesh07.github.io/db-connect"
+      "url": "https://shubhesh07.github.io/db-connect/"
     }
     </script>
 
@@ -148,10 +148,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -441,7 +441,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -485,6 +485,7 @@
         .feature-grid.compact h3 { font-size: 0.98rem; margin-bottom: 3px; }
         .feature-grid.compact p { font-size: 0.85rem; }
         @media (max-width: 860px) { .show-row, .show-row.flip { grid-template-columns: 1fr; } .show-row.flip .show-text { order: 0; } .hero { padding: 48px 0 24px; } }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
   <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM-friendly summary">
 </head>
@@ -506,6 +507,7 @@
         </div>
     </div>
 </nav>
+<main>
 
 <section class="hero">
     <div class="container">
@@ -516,10 +518,10 @@
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-macOS.dmg" class="btn btn-primary">Download for macOS</a>
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-Windows-Setup.exe" class="btn btn-secondary">Download for Windows</a>
         </div>
-        <div class="meta"><span>Free for personal &amp; commercial use</span><span>~32 MB, opens in under 2 s</span><span>Credentials encrypted in your OS keychain</span><span>No account, no telemetry</span></div>
+        <div class="meta"><span>Free for personal &amp; commercial use</span><span>35 MB download, opens in under 2 s</span><span>Credentials encrypted in your OS keychain</span><span>No account, no telemetry</span></div>
         <p style="margin:14px 0 22px;color:var(--text-muted);font-size:15px">Real result: <a href="mysql-cpu-case-study.html" style="color:var(--accent)">how I cut a production MySQL server from 90% to 30% CPU without dropping a feature &rarr;</a></p>
         <div class="hero-shot">
-            <img src="screenshots/hero-sql.png" alt="DB Connect running a PostgreSQL query: sidebar grouped by engine, SQL editor with autocomplete, results grid" width="2000" height="906">
+            <img src="screenshots/hero-sql.webp" alt="DB Connect running a PostgreSQL query: sidebar grouped by engine, SQL editor with autocomplete, results grid" width="2000" height="906">
         </div>
     </div>
 </section>
@@ -540,7 +542,7 @@
                     <li>Reads server status only; nothing is written to your database</li>
                 </ul>
             </div>
-            <div class="show-img"><img src="screenshots/mysql-overview.png" alt="MySQL Performance Overview: health findings for row locks and full table scans, with tiles for queries per second, threads running, buffer pool hit rate, slow queries, table scans, rows read, temp tables on disk, row lock waits, network and uptime" loading="lazy" width="2000" height="1166"></div>
+            <div class="show-img"><img src="screenshots/mysql-overview.webp" alt="MySQL Performance Overview: health findings for row locks and full table scans, with tiles for queries per second, threads running, buffer pool hit rate, slow queries, table scans, rows read, temp tables on disk, row lock waits, network and uptime" loading="lazy" width="2000" height="1166"></div>
         </div>
 
         <div class="show-row flip">
@@ -554,7 +556,7 @@
                     <li>Rename (even across cluster slots), TTL, delete with confirm</li>
                 </ul>
             </div>
-            <div class="show-img"><img src="screenshots/redis-key-browser.png" alt="Redis key browser with keys grouped into folders and a hash key open for editing" loading="lazy" width="2000" height="906"></div>
+            <div class="show-img"><img src="screenshots/redis-key-browser.webp" alt="Redis key browser with keys grouped into folders and a hash key open for editing" loading="lazy" width="2000" height="906"></div>
         </div>
 
         <div class="show-row">
@@ -568,7 +570,7 @@
                     <li>Overview, Database Analysis and Slow Log tabs</li>
                 </ul>
             </div>
-            <div class="show-img"><img src="screenshots/redis-analysis.png" alt="Redis database analysis: memory by TTL histogram and top namespaces table" loading="lazy" width="2000" height="906"></div>
+            <div class="show-img"><img src="screenshots/redis-analysis.webp" alt="Redis database analysis: memory by TTL histogram and top namespaces table" loading="lazy" width="2000" height="906"></div>
         </div>
 
         <div class="show-row flip">
@@ -581,7 +583,7 @@
                     <li>Same commands exposed to AI agents through the local MCP server</li>
                 </ul>
             </div>
-            <div class="show-img"><img src="screenshots/redis-console.png" alt="Redis command console showing HGETALL and ZREVRANGE results" loading="lazy" width="2000" height="906"></div>
+            <div class="show-img"><img src="screenshots/redis-console.webp" alt="Redis command console showing HGETALL and ZREVRANGE results" loading="lazy" width="2000" height="906"></div>
         </div>
 
         <div class="show-row">
@@ -595,7 +597,7 @@
                     <li>DynamoDB: items returned vs scanned, efficiency and RCUs on every query</li>
                 </ul>
             </div>
-            <div class="show-img"><img src="screenshots/explain-analyze.png" alt="EXPLAIN ANALYZE output with sequential scans highlighted" loading="lazy" width="2000" height="906"></div>
+            <div class="show-img"><img src="screenshots/explain-analyze.webp" alt="EXPLAIN ANALYZE output with sequential scans highlighted" loading="lazy" width="2000" height="906"></div>
         </div>
     </div>
 </section>
@@ -665,9 +667,9 @@
                 <tr>
                     <td>DynamoDB Support</td>
                     <td class="highlight-col"><span class="check">Yes</span></td>
-                    <td><span class="cross">No</span></td>
+                    <td><span class="check">Yes</span></td>
                     <td><span class="cross">No²</span></td>
-                    <td><span class="cross">No</span></td>
+                    <td><span class="check">Yes</span></td>
                     <td><span class="cross">No³</span></td>
                 </tr>
                 <tr>
@@ -676,7 +678,7 @@
                     <td><span class="check">Yes</span></td>
                     <td><span class="cross">No²</span></td>
                     <td><span class="check">Yes</span></td>
-                    <td><span class="cross">No</span></td>
+                    <td><span class="check">Yes</span></td>
                 </tr>
                 <tr>
                     <td>Redshift Support</td>
@@ -695,20 +697,12 @@
                     <td><span class="check">Yes</span></td>
                 </tr>
                 <tr>
-                    <td>Startup Time</td>
-                    <td class="highlight-col"><strong>&lt;2s</strong></td>
-                    <td>10-30s</td>
-                    <td>5-15s</td>
-                    <td>&lt;3s</td>
-                    <td>Electron</td>
-                </tr>
-                <tr>
-                    <td>App Size</td>
-                    <td class="highlight-col"><strong>~32MB</strong></td>
-                    <td>~800MB</td>
-                    <td>~400MB</td>
-                    <td>~80MB</td>
-                    <td>~500MB</td>
+                    <td>Download size (macOS)</td>
+                    <td class="highlight-col"><strong>35 MB</strong></td>
+                    <td>1,270 MB</td>
+                    <td>125 MB</td>
+                    <td>165 MB</td>
+                    <td>378 MB</td>
                 </tr>
                 <tr>
                     <td>SSH Tunnels</td>
@@ -717,30 +711,6 @@
                     <td><span class="check">Yes</span></td>
                     <td><span class="check">Yes</span></td>
                     <td><span class="check">Yes</span></td>
-                </tr>
-                <tr>
-                    <td>Built-in Performance Monitoring</td>
-                    <td class="highlight-col"><span class="check">Slow queries, locks, index health, "where fired from"</span></td>
-                    <td><span class="cross">No</span></td>
-                    <td><span class="cross">Partial</span></td>
-                    <td><span class="cross">No</span></td>
-                    <td><span class="cross">No</span></td>
-                </tr>
-                <tr>
-                    <td>Real backup/restore</td>
-                    <td class="highlight-col"><span class="check">Yes</span></td>
-                    <td><span class="cross">No</span></td>
-                    <td><span class="cross">No</span></td>
-                    <td><span class="cross">No</span></td>
-                    <td><span class="check">Yes</span></td>
-                </tr>
-                <tr>
-                    <td>Local MCP server (AI tool integration)</td>
-                    <td class="highlight-col"><span class="check">Yes</span></td>
-                    <td><span class="cross">No</span></td>
-                    <td><span class="cross">No</span></td>
-                    <td><span class="cross">No</span></td>
-                    <td><span class="cross">No</span></td>
                 </tr>
                 <tr>
                     <td>Encrypted Credentials</td>
@@ -753,7 +723,7 @@
             </tbody>
         </table>
         </div>
-        <p style="margin-top: 16px; font-size: 0.8rem; color: var(--text-muted);">¹ DataGrip is free for non-commercial use (learning, hobby, open-source) since Oct 2025; commercial use requires a paid license. ² DynamoDB and Redis support in DBeaver are gated to paid tiers (Lite and above) — not included in the free Community edition. ³ Beekeeper Studio's Community edition includes Redshift but gates DynamoDB to its paid Indie/Professional/Business tiers. Verified against each vendor's own docs; open an issue if something's out of date.</p>
+        <p style="margin-top: 16px; font-size: 0.8rem; color: var(--text-muted);">¹ DataGrip is free for non-commercial use (learning, hobby, open-source) since Oct 2025; commercial use requires a paid license. ² DynamoDB and Redis support in DBeaver are gated to paid tiers (Lite and above) — not included in the free Community edition. ³ Beekeeper Studio's Community edition includes Redshift and Redis; DynamoDB is in its paid editions. Download sizes are the macOS Apple Silicon installers (DB Connect's covers Intel too). Checked against each vendor's own docs and downloads on 14 December 2026; open an issue if something's out of date.</p>
 
         <h2 style="margin-top: 60px;">vs. popular MySQL-only tools</h2>
         <p style="text-align: center; color: var(--text-muted); max-width: 640px; margin: 0 auto 30px; font-size: 0.9rem;">MySQL Workbench and Sequel Ace are two of the most popular MySQL-only clients — worth a direct look if MySQL is the only engine in your stack.</p>
@@ -840,6 +810,7 @@
     </div>
 </section>
 
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://github.com/shubhesh07" target="_blank" rel="noopener">Shubhesh Shukla</a> · <a href="https://github.com/shubhesh07/db-connect" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/shubhesh07/db-connect/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a> · <a href="https://github.com/shubhesh07/db-connect/releases" target="_blank" rel="noopener">Releases</a> · Free for personal and commercial use</p>

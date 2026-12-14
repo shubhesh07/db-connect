@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="description" content="DB Connect vs NoSQL Workbench for Amazon DynamoDB: both free. NoSQL Workbench excels at data modelling; DB Connect is built for daily DynamoDB work with per-query RCU cost, GSI-aware queries, PartiQL paging, dry-run batch deletes and table admin.">
+    <meta name="description" content="DB Connect vs NoSQL Workbench, both free. NoSQL Workbench is best for data modelling; DB Connect is for daily DynamoDB queries, with cost shown for each one.">
     <meta name="keywords" content="nosql workbench alternative, dynamodb gui, dynamodb client mac, dynamodb client windows, free dynamodb gui, dynamodb query builder, partiql gui, dynamodb rcu cost, nosql workbench vs db connect">
     <meta name="author" content="Shubhesh Shukla">
 
@@ -117,10 +117,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -301,7 +301,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -310,6 +310,7 @@
             .comparison-table { font-size: 0.8rem; }
             .comparison-table th, .comparison-table td { padding: 10px 8px; }
         }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
@@ -325,6 +326,7 @@
         </div>
     </div>
 </nav>
+<main>
 
 <section class="hero">
     <div class="container">
@@ -335,7 +337,7 @@
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-Windows-Setup.exe" class="btn btn-secondary">Download for Windows</a>
         </div>
         <div class="badge">Free forever. No account. No telemetry.</div>
-        <div class="shot"><img src="screenshots/hero-sql.png" alt="DB Connect desktop database client: sidebar grouped by engine, SQL editor with autocomplete, results grid" width="2000" height="906"></div>
+        <div class="shot"><img src="screenshots/hero-sql.webp" alt="DB Connect desktop database client: sidebar grouped by engine, SQL editor with autocomplete, results grid" width="2000" height="906"></div>
     </div>
 </section>
 
@@ -554,6 +556,7 @@
     </div>
 </section>
 
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://linkedin.com/in/shubheshshukla7">Shubhesh Shukla</a> &middot; <a href="https://github.com/shubhesh07/db-connect">GitHub</a> &middot; Free for personal and commercial use</p>

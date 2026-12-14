@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="description" content="DB Connect vs MongoDB Compass: both free. Compass leads on schema analysis and Atlas integration; DB Connect lets you query MongoDB with SQL or mongosh syntax in a native app that also covers MySQL, PostgreSQL, Redshift, DynamoDB, Redis and Elasticsearch/OpenSearch.">
+    <meta name="description" content="DB Connect vs MongoDB Compass, both free. Compass leads on schema analysis and Atlas; DB Connect adds SQL queries and covers seven other database engines.">
     <meta name="keywords" content="mongodb compass alternative, mongodb gui, mongodb gui mac, query mongodb with sql, mongodb client windows, free mongodb gui, mongodb compass vs db connect, mongodb aggregation builder">
     <meta name="author" content="Shubhesh Shukla">
 
@@ -27,7 +27,7 @@
 
     <link rel="canonical" href="https://shubhesh07.github.io/db-connect/vs-mongodb-compass.html">
 
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I query MongoDB with SQL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in DB Connect. SELECT with WHERE, ORDER BY, LIMIT/OFFSET and GROUP BY with COUNT, SUM, AVG, MIN and MAX, plus INSERT, UPDATE and DELETE, are translated to MongoDB find and aggregate operations. mongosh-style syntax works too."}}, {"@type": "Question", "name": "Is there a lighter alternative to MongoDB Compass?", "acceptedAnswer": {"@type": "Answer", "text": "DB Connect is a native app of about 35 MB built with Go and Wails rather than Electron. It is free, needs no account, and also connects to MySQL/MariaDB, PostgreSQL, Redshift, DynamoDB, Redis and Elasticsearch/OpenSearch."}}, {"@type": "Question", "name": "Does DB Connect work with MongoDB Atlas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Connect with your connection URI (or host and port) over TLS. Atlas-specific features such as Compass's natural-language query are not part of DB Connect."}}, {"@type": "Question", "name": "Does DB Connect have a MongoDB aggregation pipeline builder?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is a pipeline builder, and SQL with GROUP BY is translated to an aggregation pipeline for you."}}, {"@type": "Question", "name": "Does DB Connect show MongoDB explain plans and indexes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can run explain on a query and create or drop indexes from the index manager."}}, {"@type": "Question", "name": "Can Claude query my MongoDB database?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you allow it. DB Connect's local MCP server is off by default, listens on localhost only, needs a per-install token and only reaches connections you allow-list. Claude Code, Claude Desktop or Cursor can list and describe databases and collections and run read-only queries; writes need a time-bounded grant you make in the desktop app."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I query MongoDB with SQL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in DB Connect. SELECT with WHERE, ORDER BY, LIMIT/OFFSET and GROUP BY with COUNT, SUM, AVG, MIN and MAX, plus INSERT, UPDATE and DELETE, are translated to MongoDB find and aggregate operations. mongosh-style syntax works too."}}, {"@type": "Question", "name": "Is there a lighter alternative to MongoDB Compass?", "acceptedAnswer": {"@type": "Answer", "text": "DB Connect is a native app, a 35 MB download, built with Go and Wails rather than Electron. It is free, needs no account, and also connects to MySQL/MariaDB, PostgreSQL, Redshift, DynamoDB, Redis and Elasticsearch/OpenSearch."}}, {"@type": "Question", "name": "Does DB Connect work with MongoDB Atlas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Connect with your connection URI (or host and port) over TLS. Atlas-specific features such as Compass's natural-language query are not part of DB Connect."}}, {"@type": "Question", "name": "Does DB Connect have a MongoDB aggregation pipeline builder?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is a pipeline builder, and SQL with GROUP BY is translated to an aggregation pipeline for you."}}, {"@type": "Question", "name": "Does DB Connect show MongoDB explain plans and indexes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can run explain on a query and create or drop indexes from the index manager."}}, {"@type": "Question", "name": "Can Claude query my MongoDB database?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you allow it. DB Connect's local MCP server is off by default, listens on localhost only, needs a per-install token and only reaches connections you allow-list. Claude Code, Claude Desktop or Cursor can list and describe databases and collections and run read-only queries; writes need a time-bounded grant you make in the desktop app."}}]}</script>
 
     <style>
         :root {
@@ -117,10 +117,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -301,7 +301,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -310,6 +310,7 @@
             .comparison-table { font-size: 0.8rem; }
             .comparison-table th, .comparison-table td { padding: 10px 8px; }
         }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
@@ -325,6 +326,7 @@
         </div>
     </div>
 </nav>
+<main>
 
 <section class="hero">
     <div class="container">
@@ -335,7 +337,7 @@
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-Windows-Setup.exe" class="btn btn-secondary">Download for Windows</a>
         </div>
         <div class="badge">Free forever. No account. No telemetry.</div>
-        <div class="shot"><img src="screenshots/hero-sql.png" alt="DB Connect desktop database client: sidebar grouped by engine, SQL editor with autocomplete, results grid" width="2000" height="906"></div>
+        <div class="shot"><img src="screenshots/hero-sql.webp" alt="DB Connect desktop database client: sidebar grouped by engine, SQL editor with autocomplete, results grid" width="2000" height="906"></div>
     </div>
 </section>
 
@@ -369,7 +371,7 @@
                 </tr>
                 <tr>
                     <td>Runtime</td>
-                    <td class="highlight-col"><strong>Native (Go + Wails), ~35 MB</strong></td>
+                    <td class="highlight-col"><strong>Native (Go + Wails), 35 MB download</strong></td>
                     <td>Electron</td>
                 </tr>
                 <tr>
@@ -484,7 +486,7 @@
             <div class="feature-card">
                 <div class="feature-icon">&#128274;</div>
                 <h3>Light and private</h3>
-                <p>A ~35 MB native app (Go + Wails), not Electron. No account, no telemetry; credentials are AES-256-GCM encrypted with the key in your OS keychain.</p>
+                <p>A native app with a 35 MB download (Go + Wails), not Electron. No account, no telemetry; credentials are AES-256-GCM encrypted with the key in your OS keychain.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">&#129302;</div>
@@ -516,7 +518,7 @@
     <div class="container">
         <h2>Frequently asked</h2>
         <details><summary>Can I query MongoDB with SQL?</summary><p>Yes, in DB Connect. SELECT with WHERE, ORDER BY, LIMIT/OFFSET and GROUP BY with COUNT, SUM, AVG, MIN and MAX, plus INSERT, UPDATE and DELETE, are translated to MongoDB find and aggregate operations. mongosh-style syntax works too.</p></details>
-        <details><summary>Is there a lighter alternative to MongoDB Compass?</summary><p>DB Connect is a native app of about 35 MB built with Go and Wails rather than Electron. It is free, needs no account, and also connects to MySQL/MariaDB, PostgreSQL, Redshift, DynamoDB, Redis and Elasticsearch/OpenSearch.</p></details>
+        <details><summary>Is there a lighter alternative to MongoDB Compass?</summary><p>DB Connect is a native app, a 35 MB download, built with Go and Wails rather than Electron. It is free, needs no account, and also connects to MySQL/MariaDB, PostgreSQL, Redshift, DynamoDB, Redis and Elasticsearch/OpenSearch.</p></details>
         <details><summary>Does DB Connect work with MongoDB Atlas?</summary><p>Yes. Connect with your connection URI (or host and port) over TLS. Atlas-specific features such as Compass's natural-language query are not part of DB Connect.</p></details>
         <details><summary>Does DB Connect have a MongoDB aggregation pipeline builder?</summary><p>Yes. There is a pipeline builder, and SQL with GROUP BY is translated to an aggregation pipeline for you.</p></details>
         <details><summary>Does DB Connect show MongoDB explain plans and indexes?</summary><p>Yes. You can run explain on a query and create or drop indexes from the index manager.</p></details>
@@ -549,6 +551,7 @@
     </div>
 </section>
 
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://linkedin.com/in/shubheshshukla7">Shubhesh Shukla</a> &middot; <a href="https://github.com/shubhesh07/db-connect">GitHub</a> &middot; Free for personal and commercial use</p>

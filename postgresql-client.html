@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Free PostgreSQL Client for macOS & Windows — DB Connect</title>
-    <meta name="description" content="A fast, free PostgreSQL GUI: SQL editor with autocomplete, EXPLAIN ANALYZE, transactions, table and index designers, extensions, ENUM types, materialized views, sequences, RLS and partition visibility.">
+    <meta name="description" content="Free PostgreSQL client for macOS and Windows: smart SQL editor, EXPLAIN ANALYZE, dry-run writes, index advisor, backups and RDS IAM login. No account needed.">
     <meta name="keywords" content="postgresql client, postgres gui mac, postgres gui windows, free postgresql client, pgadmin alternative, postgres desktop client">
     <link rel="canonical" href="https://shubhesh07.github.io/db-connect/postgresql-client.html">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -18,7 +18,7 @@
     <meta name="twitter:title" content="Free PostgreSQL Client for macOS & Windows — DB Connect">
     <meta name="twitter:description" content="A fast, free PostgreSQL GUI: SQL editor with autocomplete, EXPLAIN ANALYZE, transactions, table and index designers, extensions, ENUM types, materialized views, sequences, RLS and partition visibility.">
     <meta name="twitter:image" content="https://shubhesh07.github.io/db-connect/og-image.png">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work with managed Postgres (RDS, Supabase, Neon, Cloud SQL)?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 anything that speaks the PostgreSQL wire protocol, with SSL modes and SSH tunnels available."}}, {"@type": "Question", "name": "Is EXPLAIN ANALYZE safe to click?", "acceptedAnswer": {"@type": "Answer", "text": "It runs the query, so it's gated to SELECT-shaped statements; plain EXPLAIN is always planner-only."}}, {"@type": "Question", "name": "Can I import CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with a column mapper and insert-or-upsert mode. Export goes to CSV, JSON, Excel, or Postgres-correct INSERT statements."}}, {"@type": "Question", "name": "How is it different from DBeaver or DataGrip?", "acceptedAnswer": {"@type": "Answer", "text": "Native binary (no JVM), opens in under two seconds, free for commercial use, and also covers MySQL, Redshift, DynamoDB, Redis, MongoDB and Elasticsearch/OpenSearch in the same app. See the comparison on the home page."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work with managed Postgres (RDS, Supabase, Neon, Cloud SQL)?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — anything that speaks the PostgreSQL wire protocol, with SSL modes and SSH tunnels available."}}, {"@type": "Question", "name": "Is EXPLAIN ANALYZE safe to click?", "acceptedAnswer": {"@type": "Answer", "text": "It runs the query, so it's gated to SELECT-shaped statements; plain EXPLAIN is always planner-only."}}, {"@type": "Question", "name": "Can I import CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with a column mapper and insert-or-upsert mode. Export goes to CSV, JSON, Excel, or Postgres-correct INSERT statements."}}, {"@type": "Question", "name": "How is it different from DBeaver or DataGrip?", "acceptedAnswer": {"@type": "Answer", "text": "Native binary (no JVM), opens in under two seconds, free for commercial use, and also covers MySQL, Redshift, DynamoDB, Redis, MongoDB and Elasticsearch/OpenSearch in the same app. See the comparison on the home page."}}, {"@type": "Question", "name": "Is there a free PostgreSQL GUI for Mac and Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DB Connect is free for personal and commercial use on macOS (Apple Silicon and Intel) and Windows x64, with no account."}}, {"@type": "Question", "name": "Can I use AWS IAM authentication with RDS PostgreSQL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose RDS IAM in the connection form and use an AWS profile or the default credential chain."}}, {"@type": "Question", "name": "Does upsert work for CSV imports?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the table has a primary key. Without one, use a normal insert."}}]}</script>
 <style>
         :root {
             --bg: #0a0a0b;
@@ -107,10 +107,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -400,7 +400,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -466,12 +466,30 @@
         .cl ul { padding-left: 20px; color: var(--text-muted); display:grid; gap: 6px; font-size: .95rem; }
         .cl code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: .85em; }
         .cl .date { color: var(--text-muted); font-size: .85rem; font-weight: 400; margin-left: 8px; }
+        /* SEO pages: comparison wrapper, notes, article */
+        .table-wrap { overflow-x: auto; margin: 8px 0 12px; border: 1px solid var(--border); border-radius: 12px; }
+        .table-wrap .comparison-table td, .table-wrap .comparison-table th { text-align: left; }
+        .fine { font-size: .8rem; color: var(--text-muted); margin-bottom: 48px; }
+        .page h2.block { font-size: 1.6rem; margin: 8px 0 14px; letter-spacing: -0.01em; }
+        .note { padding: 12px 16px; background: rgba(249, 115, 22, 0.08); border: 1px solid rgba(249, 115, 22, 0.3); border-radius: 10px; color: var(--text); font-size: .92rem; margin: 0 0 28px; }
+        .page code, .faq code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: .85em; font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace; }
+        .page a:not(.btn) { color: var(--accent); }
+        .caption { font-size: .85rem; color: var(--text-muted); margin: -28px 0 36px; }
+        .article { max-width: 760px; margin: 0 auto; }
+        .article .byline { color: var(--text-muted); font-size: .9rem; margin-bottom: 18px; }
+        .article h2 { font-size: 1.4rem; margin: 36px 0 10px; letter-spacing: -0.01em; }
+        .article p, .article li { color: #c9c9d1; font-size: 1.02rem; margin-bottom: 14px; }
+        .article ol, .article ul { padding-left: 22px; margin-bottom: 14px; }
+        .try { margin: 40px 0; padding: 22px 24px; background: var(--surface); border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 12px; }
+        .try h2 { margin-top: 0; }
+        .steps { padding-left: 22px; margin: 0 0 40px; max-width: 820px; color: var(--text-muted); display: grid; gap: 8px; }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
 <nav>
     <div class="container">
-        <a href="#" class="logo">DB<span>Connect</span></a>
+        <a href="index.html" class="logo">DB<span>Connect</span></a>
         <div class="nav-links">
             <a href="index.html#whats-new">What's new</a>
             <a href="index.html#features">Features</a>
@@ -485,6 +503,7 @@
         </div>
     </div>
 </nav>
+<main>
 <section class="page">
     <div class="container">
         <h1>A lightweight PostgreSQL client that knows Postgres</h1>
@@ -493,13 +512,25 @@
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-macOS.dmg" class="btn btn-primary">Download for macOS</a>
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-Windows-Setup.exe" class="btn btn-secondary">Download for Windows</a>
         </div>
-        <div class="shot"><img src="screenshots/hero-sql.png" alt="PostgreSQL query with results in DB Connect" width="2000" height="906"></div>
+        <div class="shot"><img src="screenshots/hero-sql.webp" alt="PostgreSQL query with results in DB Connect" width="2000" height="906"></div>
         <div class="cols"><div class="col"><h3>Editor that knows your schema</h3><p>Tables after FROM, in-scope columns after WHERE, Postgres keywords and functions. Cmd+Enter to run, Cmd+Shift+F to format.</p></div><div class="col"><h3>EXPLAIN and EXPLAIN ANALYZE</h3><p>Real timings, sequential scans and nested loops highlighted, buffers shown.</p></div><div class="col"><h3>Transactions</h3><p>BEGIN / COMMIT / ROLLBACK and auto-commit toggle; the table editor runs inside your open transaction.</p></div><div class="col"><h3>Postgres-native tooling</h3><p>Extensions viewer/installer, custom ENUM types, materialized views (create/refresh/drop), sequences, table bloat with one-click VACUUM/ANALYZE, RLS policies and partitions.</p></div><div class="col"><h3>Edit in the grid</h3><p>Inline edit, insert and delete with primary-key-based updates — disabled automatically when no key is known, so you never hit the wrong row.</p></div><div class="col"><h3>SSH tunnel + encrypted credentials</h3><p>Bastion-hosted databases just work; passwords and keys live in your OS keychain.</p></div></div>
-        <div class="faq"><h2>Frequently asked</h2><details><summary>Does it work with managed Postgres (RDS, Supabase, Neon, Cloud SQL)?</summary><p>Yes — anything that speaks the PostgreSQL wire protocol, with SSL modes and SSH tunnels available.</p></details><details><summary>Is EXPLAIN ANALYZE safe to click?</summary><p>It runs the query, so it's gated to SELECT-shaped statements; plain EXPLAIN is always planner-only.</p></details><details><summary>Can I import CSV?</summary><p>Yes, with a column mapper and insert-or-upsert mode. Export goes to CSV, JSON, Excel, or Postgres-correct INSERT statements.</p></details><details><summary>How is it different from DBeaver or DataGrip?</summary><p>Native binary (no JVM), opens in under two seconds, free for commercial use, and also covers MySQL, Redshift, DynamoDB, Redis, MongoDB and Elasticsearch/OpenSearch in the same app. See the comparison on the home page.</p></details></div>
+        <h2 class="block">Connect to PostgreSQL in a minute</h2>
+        <ol class="steps"><li>Install with <code>brew install --cask shubhesh07/db-connect/db-connect</code>, or use the Windows installer.</li><li>Choose <strong>New connection → PostgreSQL</strong> and enter the host, port, database and user, or choose RDS IAM to sign in with your AWS profile instead of a password.</li><li>Pick an SSL mode (<code>disable</code>, <code>require</code>, <code>verify-ca</code> or <code>verify-full</code>). Add an SSH tunnel if the database sits behind a bastion, and turn on pooler mode if you connect through PgBouncer.</li><li>Mark the connection as production or read-only if it is. Read-only blocks writes; production asks you to confirm updates, deletes and schema changes.</li></ol>
+        <h2 class="block">Find out why PostgreSQL is slow</h2>
+        <p style="color:var(--text-muted);max-width:820px;margin-bottom:20px">The Performance pane reads PostgreSQL’s own statistics views, so there is no agent to install.</p>
+        <div class="cols"><div class="col"><h3>Activity</h3><p>See what is running now, and cancel a query or end a session.</p></div><div class="col"><h3>Locks</h3><p>Blocking chains show which session holds the lock and who is waiting behind it.</p></div><div class="col"><h3>Statements</h3><p>Your most expensive queries, from <code>pg_stat_statements</code>. The extension must be enabled on the server.</p></div><div class="col"><h3>Index Advisor</h3><p>Unused, redundant and invalid indexes, tables with heavy sequential scans, and vacuum and bloat checks.</p></div><div class="col"><h3>Try an index first</h3><p>If <code>hypopg</code> is installed, the workload advisor can test an index without building it.</p></div><div class="col"><h3>Overview</h3><p>A quick view of server health to start from.</p></div></div>
+        <h2 class="block">Preview an UPDATE or DELETE before it runs</h2>
+        <p style="color:var(--text-muted);max-width:820px;margin-bottom:20px">Press Preview on a single <code>UPDATE</code> or <code>DELETE</code>. DB Connect runs it inside a transaction, shows the rows before and after (up to 500), then rolls it back. Nothing changes until you choose to apply it.</p>
+        <h2 class="block">Everyday PostgreSQL work</h2>
+        <div class="cols"><div class="col"><h3>Backup and restore</h3><p>Back up and restore from the app, using the PostgreSQL command-line tools (<code>pg_dump</code>) installed on your computer.</p></div><div class="col"><h3>CSV and SQL import</h3><p>Map CSV columns, then load with COPY, plain inserts or upsert. SQL files run in a single transaction.</p></div><div class="col"><h3>Schema compare and ER diagram</h3><p>Compare two schemas, or draw a diagram from your foreign keys.</p></div><div class="col"><h3>Roles, RLS and partitions</h3><p>Manage roles, and see row-level security policies and partitions for each table.</p></div><div class="col"><h3>LISTEN / NOTIFY</h3><p>Subscribe to a channel and watch notifications arrive.</p></div><div class="col"><h3>AI tools, with limits</h3><p>Claude Code, Cursor and other MCP clients can read schemas and run queries. The server is off by default, listens only on your machine, needs a token and reaches only the connections you allow. Writes need a grant you give in the app, for 1 to 120 minutes.</p></div></div>
+        <h2 class="block">What it does not do</h2>
+        <p style="color:var(--text-muted);max-width:820px;margin-bottom:20px">The SQL file importer does not understand <code>psql</code> commands such as <code>\copy</code>, or the COPY data blocks in a plain-format dump. There is no Linux build yet. If you need full server administration, <a href="vs-pgadmin.html">pgAdmin is the more complete tool</a>.</p>
+        <div class="faq"><h2>Frequently asked</h2><details><summary>Does it work with managed Postgres (RDS, Supabase, Neon, Cloud SQL)?</summary><p>Yes — anything that speaks the PostgreSQL wire protocol, with SSL modes and SSH tunnels available.</p></details><details><summary>Is EXPLAIN ANALYZE safe to click?</summary><p>It runs the query, so it's gated to SELECT-shaped statements; plain EXPLAIN is always planner-only.</p></details><details><summary>Can I import CSV?</summary><p>Yes, with a column mapper and insert-or-upsert mode. Export goes to CSV, JSON, Excel, or Postgres-correct INSERT statements.</p></details><details><summary>How is it different from DBeaver or DataGrip?</summary><p>Native binary (no JVM), opens in under two seconds, free for commercial use, and also covers MySQL, Redshift, DynamoDB, Redis, MongoDB and Elasticsearch/OpenSearch in the same app. See the comparison on the home page.</p></details><details><summary>Is there a free PostgreSQL GUI for Mac and Windows?</summary><p>Yes. DB Connect is free for personal and commercial use on macOS (Apple Silicon and Intel) and Windows x64, with no account.</p></details><details><summary>Can I use AWS IAM authentication with RDS PostgreSQL?</summary><p>Yes. Choose RDS IAM in the connection form and use an AWS profile or the default credential chain.</p></details><details><summary>Does upsert work for CSV imports?</summary><p>Yes, if the table has a primary key. Without one, use a normal insert.</p></details></div>
         <div class="cta"><h2>Free. Native. No account.</h2><p style="color:var(--text-muted)">macOS (Intel + Apple Silicon) and Windows. Also available via <code>brew install --cask shubhesh07/db-connect/db-connect</code>.</p>
             <div class="hero-buttons"><a href="index.html#download" class="btn btn-primary">All download options</a><a href="index.html#comparison" class="btn btn-secondary">How it compares</a></div></div>
     </div>
 </section>
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://github.com/shubhesh07" target="_blank" rel="noopener">Shubhesh Shukla</a> · <a href="https://github.com/shubhesh07/db-connect" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/shubhesh07/db-connect/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a> · <a href="https://github.com/shubhesh07/db-connect/releases" target="_blank" rel="noopener">Releases</a> · Free for personal and commercial use</p>

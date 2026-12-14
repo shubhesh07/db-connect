@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="description" content="DB Connect vs RedisInsight: both free. Redis Insight is Redis Ltd&#x27;s Redis-only GUI with deep module, profiler and streams support; DB Connect is a native Redis GUI with memory analysis and dry-run pattern deletes, in the same app as your SQL databases.">
+    <meta name="description" content="DB Connect vs Redis Insight, both free. Redis Insight goes deeper on modules and profiling; DB Connect puts Redis beside your SQL databases in one native app.">
     <meta name="keywords" content="redisinsight alternative, redis insight alternative, redis gui mac, redis gui windows, free redis client, redis key browser, redis memory analysis, redis cluster gui, redis sentinel gui">
     <meta name="author" content="Shubhesh Shukla">
 
@@ -27,7 +27,7 @@
 
     <link rel="canonical" href="https://shubhesh07.github.io/db-connect/vs-redisinsight.html">
 
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a free alternative to RedisInsight?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DB Connect is a free native Redis GUI for macOS and Windows with a key browser, per-type editors, TTL, memory analysis, slow log and a console. It also connects to MySQL/MariaDB, PostgreSQL, Redshift, DynamoDB, MongoDB and Elasticsearch/OpenSearch."}}, {"@type": "Question", "name": "Is there a Redis GUI that isn't built on Electron?", "acceptedAnswer": {"@type": "Answer", "text": "DB Connect is built with Go and Wails, using the operating system's own web view instead of a bundled browser, and is about 35 MB."}}, {"@type": "Question", "name": "Does DB Connect support Redis Cluster and Sentinel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Standalone, cluster and sentinel deployments are supported, and cluster mode is detected automatically."}}, {"@type": "Question", "name": "How do I delete Redis keys by pattern safely?", "acceptedAnswer": {"@type": "Answer", "text": "In DB Connect, delete-by-pattern runs as a dry run first and shows the matching keys before anything is removed. Production-tagged connections ask for confirmation and read-only connections refuse the delete."}}, {"@type": "Question", "name": "Does DB Connect support RedisJSON and RediSearch?", "acceptedAnswer": {"@type": "Answer", "text": "Not with dedicated views. DB Connect's editors cover the core Redis data types; if you work heavily with JSON documents or Search indexes, Redis Insight is the better tool for that."}}, {"@type": "Question", "name": "Can Claude query my Redis database?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you allow it. DB Connect's local MCP server is off by default, listens on localhost only, needs a per-install token and only reaches connections you allow-list. Claude Code, Claude Desktop or Cursor can scan keys by pattern, read a key's value and TTL, read server INFO and run read-only commands; writes need a time-bounded grant you make in the desktop app."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a free alternative to RedisInsight?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DB Connect is a free native Redis GUI for macOS and Windows with a key browser, per-type editors, TTL, memory analysis, slow log and a console. It also connects to MySQL/MariaDB, PostgreSQL, Redshift, DynamoDB, MongoDB and Elasticsearch/OpenSearch."}}, {"@type": "Question", "name": "Is there a Redis GUI that isn't built on Electron?", "acceptedAnswer": {"@type": "Answer", "text": "DB Connect is built with Go and Wails, using the operating system's own web view instead of a bundled browser, and is a 35 MB download on macOS."}}, {"@type": "Question", "name": "Does DB Connect support Redis Cluster and Sentinel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Standalone, cluster and sentinel deployments are supported, and cluster mode is detected automatically."}}, {"@type": "Question", "name": "How do I delete Redis keys by pattern safely?", "acceptedAnswer": {"@type": "Answer", "text": "In DB Connect, delete-by-pattern runs as a dry run first and shows the matching keys before anything is removed. Production-tagged connections ask for confirmation and read-only connections refuse the delete."}}, {"@type": "Question", "name": "Does DB Connect support RedisJSON and RediSearch?", "acceptedAnswer": {"@type": "Answer", "text": "Not with dedicated views. DB Connect's editors cover the core Redis data types; if you work heavily with JSON documents or Search indexes, Redis Insight is the better tool for that."}}, {"@type": "Question", "name": "Can Claude query my Redis database?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you allow it. DB Connect's local MCP server is off by default, listens on localhost only, needs a per-install token and only reaches connections you allow-list. Claude Code, Claude Desktop or Cursor can scan keys by pattern, read a key's value and TTL, read server INFO and run read-only commands; writes need a time-bounded grant you make in the desktop app."}}]}</script>
 
     <style>
         :root {
@@ -117,10 +117,10 @@
             gap: 8px;
         }
         .btn-primary {
-            background: var(--accent);
+            background: var(--accent-hover);
             color: white;
         }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
         .btn-secondary {
             background: var(--surface-2);
             color: var(--text);
@@ -301,7 +301,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--accent); text-decoration: underline; }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -310,6 +310,7 @@
             .comparison-table { font-size: 0.8rem; }
             .comparison-table th, .comparison-table td { padding: 10px 8px; }
         }
+        @media (max-width: 860px) { nav .container { flex-wrap: wrap; height: auto; gap: 8px 18px; } .nav-links { flex-wrap: wrap; gap: 6px 16px; } .comparison-table th, .comparison-table td { padding: 10px 8px; overflow-wrap: anywhere; } }
     </style>
 </head>
 <body>
@@ -325,6 +326,7 @@
         </div>
     </div>
 </nav>
+<main>
 
 <section class="hero">
     <div class="container">
@@ -335,7 +337,7 @@
             <a href="https://github.com/shubhesh07/db-connect/releases/latest/download/DBConnect-Windows-Setup.exe" class="btn btn-secondary">Download for Windows</a>
         </div>
         <div class="badge">Free forever. No account. No telemetry.</div>
-        <div class="shot"><img src="screenshots/redis-key-browser.png" alt="DB Connect Redis key browser with keys grouped into folders and a hash key open for editing" width="2000" height="906"></div>
+        <div class="shot"><img src="screenshots/redis-key-browser.webp" alt="DB Connect Redis key browser with keys grouped into folders and a hash key open for editing" width="2000" height="906"></div>
     </div>
 </section>
 
@@ -369,7 +371,7 @@
                 </tr>
                 <tr>
                     <td>Runtime</td>
-                    <td class="highlight-col"><strong>Native (Go + Wails), ~35 MB</strong></td>
+                    <td class="highlight-col"><strong>Native (Go + Wails), 35 MB download</strong></td>
                     <td>Electron desktop app</td>
                 </tr>
                 <tr>
@@ -479,7 +481,7 @@
             <div class="feature-card">
                 <div class="feature-icon">&#128274;</div>
                 <h3>Light and private</h3>
-                <p>A ~35 MB native app (Go + Wails), not Electron. No account, no telemetry; credentials are AES-256-GCM encrypted with the key in your OS keychain.</p>
+                <p>A native app with a 35 MB download (Go + Wails), not Electron. No account, no telemetry; credentials are AES-256-GCM encrypted with the key in your OS keychain.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">&#129302;</div>
@@ -511,7 +513,7 @@
     <div class="container">
         <h2>Frequently asked</h2>
         <details><summary>Is there a free alternative to RedisInsight?</summary><p>Yes. DB Connect is a free native Redis GUI for macOS and Windows with a key browser, per-type editors, TTL, memory analysis, slow log and a console. It also connects to MySQL/MariaDB, PostgreSQL, Redshift, DynamoDB, MongoDB and Elasticsearch/OpenSearch.</p></details>
-        <details><summary>Is there a Redis GUI that isn't built on Electron?</summary><p>DB Connect is built with Go and Wails, using the operating system's own web view instead of a bundled browser, and is about 35 MB.</p></details>
+        <details><summary>Is there a Redis GUI that isn't built on Electron?</summary><p>DB Connect is built with Go and Wails, using the operating system's own web view instead of a bundled browser, and is a 35 MB download on macOS.</p></details>
         <details><summary>Does DB Connect support Redis Cluster and Sentinel?</summary><p>Yes. Standalone, cluster and sentinel deployments are supported, and cluster mode is detected automatically.</p></details>
         <details><summary>How do I delete Redis keys by pattern safely?</summary><p>In DB Connect, delete-by-pattern runs as a dry run first and shows the matching keys before anything is removed. Production-tagged connections ask for confirmation and read-only connections refuse the delete.</p></details>
         <details><summary>Does DB Connect support RedisJSON and RediSearch?</summary><p>Not with dedicated views. DB Connect's editors cover the core Redis data types; if you work heavily with JSON documents or Search indexes, Redis Insight is the better tool for that.</p></details>
@@ -544,6 +546,7 @@
     </div>
 </section>
 
+</main>
 <footer>
     <div class="container">
         <p>Built by <a href="https://linkedin.com/in/shubheshshukla7">Shubhesh Shukla</a> &middot; <a href="https://github.com/shubhesh07/db-connect">GitHub</a> &middot; Free for personal and commercial use</p>

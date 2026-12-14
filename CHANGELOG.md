@@ -2,6 +2,33 @@
 
 All notable changes to DB Connect will be documented in this file.
 
+## [3.9.0] - 2026-12-14
+
+v3.9.0 makes editing data safer and more predictable on every engine, fixes bugs found in a full review of all eight, and adds **duplicate row** with ⌘D.
+
+#### Duplicate row
+✨ **⌘D (Ctrl+D on Windows) copies the row you clicked** into an editable new row, in the results grid and the table editor; "Duplicate Row" is in the right-click menu too. NULLs, empty strings and line breaks are copied exactly, auto-increment and generated columns are left to the server, and nothing is written until you save. On MongoDB it opens the clone dialog. Not available on Elasticsearch and DynamoDB. In the editor ⌘D is still multi-cursor.
+
+#### Editing data
+✨ **One UPDATE per row.** Changing several cells of a row now runs a single `UPDATE` instead of one per cell.
+🛡️ A result is read-only once its tab points at another connection or database, so an edit can no longer reach a table of the same name somewhere else.
+🛡️ Cells that were shortened for display cannot be edited and saved back cut off, and a key shown through an alias (`parent_id AS id`) no longer addresses the wrong row.
+🐛 Line breaks survive when you edit a multi-line cell; Shift+Enter adds one.
+
+#### Engines
+🐛 **MySQL**: failed queries are saved in history as failed, EXPLAIN runs inside the tab's open transaction, and SQL file import uses the tab's database.
+🐛 **PostgreSQL**: a failing EXPLAIN no longer aborts the tab's transaction, SQL file import runs in the tab's schema, and a restored tab returns to the database it was on.
+🛡️ **Elasticsearch / OpenSearch**: some write requests could be taken for reads and skip the read-only and production checks; the check now reads the request path exactly. Saving a document is refused if someone else changed it since you opened it. Run executes the request under the cursor.
+🐛 **MongoDB**: `UPDATE … SET` keeps dates and other types, and `WHERE NOT …` returns the right documents.
+🐛 **ClickHouse**: several edits in one Apply are each checked again before they run, text with tabs, quotes and backslashes is saved exactly, and the users list no longer crashes.
+🐛 **DynamoDB**: the item editor keeps attribute types, and a PartiQL `INSERT` asks for confirmation on production.
+🛡️ **Redis**: editing or removing a list item is refused if the list changed since it was loaded. This runs a small server-side script, so the user needs permission for `EVAL`.
+
+#### Safety
+🐛 **MCP**: `run_query` accepts a `;` inside a string or comment. A second statement is still refused.
+🔐 The AI assistant no longer receives your recent queries when the connection is tagged production.
+🔐 The editor now uses DOMPurify 3.5.1 in place of an older bundled copy with known vulnerabilities.
+
 ## [3.8.0] - 2026-10-24
 
 v3.8.0 adds **ClickHouse** as the eighth engine: the HTTP interface with per-tab sessions, an explorer that understands MergeTree families, a performance pane built on the system tables, streaming export and import, MCP tools, and grid edits that are checked on the server before they run. [Full guide](https://shubhesh07.github.io/db-connect/clickhouse-client.html).

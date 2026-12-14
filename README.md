@@ -46,7 +46,7 @@ Free alternative to DataGrip, DBeaver, and TablePlus — built for backend engin
 - **Saved Queries** — Named queries with `{{param}}` parameter support
 - **Virtual Scrolling** — Handle millions of rows without UI lag
 - **Dark Theme** — Easy on the eyes for long sessions
-- **Keyboard-First** — Cmd+Enter to run, Cmd+D to select statement, full shortcut coverage
+- **Keyboard-First** — Cmd+Enter to run, Cmd+D to duplicate a line or row, full shortcut coverage
 
 ### Security
 
@@ -101,7 +101,7 @@ xattr -cr /Applications/DBConnect.app
 | Shortcut | Action |
 |----------|--------|
 | `Cmd+Enter` | Execute query |
-| `Cmd+D` | Select current statement |
+| `Cmd+D` | Duplicate line or selection (editor), duplicate row (results) |
 | `Cmd+K` | Command palette |
 | `Cmd+T` | New tab |
 | `Cmd+W` | Close tab |

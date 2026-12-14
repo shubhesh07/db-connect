@@ -479,6 +479,13 @@
     <div class="container" style="max-width:860px">
         <h1>Changelog</h1>
         <p class="lead">Every release, newest first. Downloads for each version are on <a href="https://github.com/shubhesh07/db-connect/releases" style="color:var(--accent)">GitHub Releases</a>.</p>
+<h2 id="v3.9.1">v3.9.1<span class="date">2026-12-14</span></h2>
+<h3>Fixes</h3>
+<ul>
+<li><b>⌘D (Ctrl+D on Windows) in the SQL editor copies the current line, or every line of the selection, onto the next line.</b> "Add cursor at next occurrence", which used ⌘D before, is now ⌘⇧D (Ctrl+Shift+D).</li>
+<li>In the results grid, ⌘D also copies a row you picked by clicking its row number; in 3.9.0 that did nothing.</li>
+<li>⌘D on a result that cannot be edited now says why.</li>
+</ul>
 <h2 id="v3.9.0">v3.9.0<span class="date">2026-12-14</span></h2>
 <p>v3.9.0 makes editing data safer and more predictable on every engine, fixes bugs found in a full review of all eight, and adds <b>duplicate row</b> with ⌘D.</p>
 <h3>Duplicate row</h3>

@@ -4,7 +4,7 @@
 
 MySQL + PostgreSQL + Amazon Redshift + DynamoDB + Redis + MongoDB + Elasticsearch/OpenSearch + ClickHouse — one fast, free, native desktop IDE instead of eight separate tools and eight separate sets of saved credentials.
 
-![macOS](https://img.shields.io/badge/macOS-supported-blue) ![Windows](https://img.shields.io/badge/Windows-supported-blue) ![License](https://img.shields.io/badge/license-free-green) ![Downloads](https://img.shields.io/github/downloads/shubhesh07/db-connect/total)
+![macOS](https://img.shields.io/badge/macOS-supported-blue) ![Windows](https://img.shields.io/badge/Windows-supported-blue) ![License](https://img.shields.io/badge/license-freeware-green) ![Downloads](https://img.shields.io/github/downloads/shubhesh07/db-connect/total)
 
 ![DB Connect — PostgreSQL query with results, sidebar grouped by engine](screenshots/hero-sql.png)
 
@@ -25,8 +25,8 @@ Full manual-download links (DMG, portable ZIPs) are in [Manual downloads](#manua
 
 - **One tool, not three.** If your stack is MySQL or PostgreSQL for transactional data, Redshift for analytics, DynamoDB for high-throughput key-value access, Redis for caching, MongoDB for documents, Elasticsearch or OpenSearch for search and ClickHouse for analytics, you know the pain of a GUI client, credential store and query history per engine. DB Connect treats all eight engines as equal, first-class citizens.
 - **Free forever.** No subscription, no trial limits, no feature paywall.
-- **Fast.** Opens in under 2 seconds. ~35 MB installed. Built with Go + Wails — a native app, not Electron, so there's no bundled Chromium sitting in your dock for a database browser.
-- **DynamoDB done properly.** A visual Scan/Query/GetItem builder *and* a PartiQL editor for writing real `SELECT * FROM "table" WHERE ...` statements — most GUI database tools ignore DynamoDB entirely or bolt on a bare-bones table browser.
+- **Fast.** Opens in under 2 seconds. A 35 MB download on macOS, 20 MB on Windows (about 105 MB installed on a Mac). Built with Go + Wails — a native app, not Electron, so there's no bundled Chromium sitting in your dock for a database browser.
+- **DynamoDB done properly.** A visual Scan/Query/GetItem builder *and* a PartiQL editor for writing real `SELECT * FROM "table" WHERE ...` statements, with items scanned and capacity used shown after every run.
 - **Built to work with your AI coding tools.** A local MCP server lets Claude Code, Cursor, or any MCP-aware client query your already-open connections directly — schema, read-only queries, gated behind a per-install auth token, an explicit connection allow-list, and time-bounded write grants.
 - **No cloud sync, no telemetry.** Credentials are AES-256-GCM encrypted with the key in your OS keychain. Nothing you connect to or query ever leaves your machine.
 
@@ -48,7 +48,7 @@ Full manual-download links (DMG, portable ZIPs) are in [Manual downloads](#manua
 | GSI-aware querying | — | — | ✅ | — |
 | Multiple AWS auth modes (access key, SSO profile, IAM role) | — | — | ✅ | — |
 | Real backup/restore (`mysqldump`) | ✅ | ✅ | — | — |
-| Native performance monitoring | ✅ | ✅ | ✅ (capacity/throttle, no CloudWatch) | ✅ (health, rates, tasks, shards, hot threads) |
+| Native performance monitoring | ✅ | ✅ | ✅ (your session’s scans, queries and table snapshots) | ✅ (health, rates, tasks, shards, hot threads) |
 | Export (CSV, JSON, Excel) | ✅ | ✅ | ✅ | ✅ (streams through cursor or scroll) |
 
 ## Elasticsearch / OpenSearch
@@ -80,26 +80,22 @@ New in v3.8.0, the eighth engine. [Full guide](https://shubhesh07.github.io/db-c
 
 | Feature | DB Connect | DBeaver (Community) | DataGrip | TablePlus | Beekeeper Studio (Community) |
 |---|:---:|:---:|:---:|:---:|:---:|
-| Price | Free | Free | Free (non-commercial) / ~$99 yr¹ (commercial) | $99+ one-time² | Free |
+| Price | Free | Free | Free (non-commercial) / paid¹ (commercial) | $99+ one-time² | Free |
 | MySQL | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Redshift | ✅ | ✅ | ✅ | ✅ | ✅ |
-| DynamoDB | ✅ (PartiQL + visual builder) | — (paid tiers only) | — | — | — (paid tiers only)³ |
+| DynamoDB | ✅ (PartiQL + visual builder) | — (paid tiers only) | ✅ | ✅ | — (paid tiers only)³ |
 | Native app (not JVM/Electron) | ✅ | — | — | ✅ | — |
-| Install size | ~18MB | ~400MB | ~800MB | ~80MB | ~500MB |
-| Startup time | <2s | 5–15s | 10–30s | <3s | — (Electron) |
+| Download size (macOS)⁴ | 35 MB | 125 MB | 1,270 MB | 165 MB | 378 MB |
 | SSH tunnel | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Query history (persists across restarts) | ✅ | — (session-only in Community) | ✅ | ✅ | ✅ |
-| Real backup/restore | ✅ | — | — | — | ✅ |
-| Native performance monitoring | ✅ | — | — | — | — |
-| Local MCP server (AI tool integration) | ✅ | — | — | — | — |
 | macOS | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Windows | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ¹ DataGrip has been free for non-commercial use (learning, hobby, open-source) since October 2025; commercial use still requires a paid license.
 ² TablePlus's free tier caps open tabs/windows/filters; the one-time license runs $99–$129 depending on device count.
-³ Beekeeper Studio's Community edition includes Redshift but gates DynamoDB to its paid Indie/Professional/Business tiers.
+³ Beekeeper Studio's Community edition includes Redshift and Redis; DynamoDB is in its paid editions.
+⁴ Size of the macOS Apple Silicon installer, measured on 14 December 2026. DB Connect's covers Intel too.
 
-*Comparison reflects each product's free/community tier where one exists, verified against each vendor's own docs as of this writing. Corrections welcome — open an issue if something's out of date.*
+*Comparison reflects each product's free/community tier where one exists, checked against each vendor's own docs on 14 December 2026. Corrections welcome — open an issue if something's out of date.*
 
 ### vs. popular MySQL-only tools
 
@@ -168,7 +164,7 @@ Writes stay blocked until you grant them per connection, time-bounded, from the 
 
 - **Virtual scrolling** — result grids render only visible rows plus a small buffer, so scrolling through hundreds of thousands of rows doesn't choke the DOM.
 - **Goroutine-per-query** — every query runs in its own goroutine; a long-running analytics query on Redshift doesn't freeze the UI while you run a quick lookup on another tab.
-- **Native binary, no runtime** — no JVM, no Electron/Chromium, no Node runtime. A single Go binary around 32MB (the SQL editor is bundled, no CDN), universal on macOS (Intel + Apple Silicon).
+- **Native binary, no runtime** — no JVM, no Electron/Chromium, no Node runtime. A single Go binary, 35 MB to download on macOS (the SQL editor is bundled, no CDN), universal on macOS (Intel + Apple Silicon).
 
 ## Screenshots
 
@@ -207,7 +203,7 @@ Reordered toward the broadest database-client market first:
 Free for personal and commercial use, no subscription, no feature paywall, no account required. Source code is not open source (see [License](#license)).
 
 **Why not just use DBeaver — it's free too?**
-DBeaver Community is a solid generalist tool, but it's Java/Eclipse-based (slower startup, heavier footprint) and its DynamoDB support sits behind the paid tiers (Lite and above) — it's not in the free Community edition. DB Connect is built specifically around MySQL + Redshift + DynamoDB as equal citizens, starts in under 2 seconds, and is ~35 MB installed.
+DBeaver Community is a solid generalist tool, but it's Java/Eclipse-based and a larger download (about 125 MB on macOS, against 35 MB), and its DynamoDB support sits behind the paid tiers (Lite and above) — it's not in the free Community edition. DB Connect is built specifically around MySQL + Redshift + DynamoDB as equal citizens, and starts in under 2 seconds.
 
 **Does DynamoDB support mean real SQL-like querying, or just a table browser?**
 Both. There's a visual Scan/Query/GetItem builder for form-based filtering, and a PartiQL editor for writing `SELECT * FROM "table" WHERE ...` directly via AWS's native PartiQL support — with autocomplete that learns each table's attributes as you query it.
@@ -277,7 +273,7 @@ All data stored locally at `~/.querypilot/`:
 
 ## License
 
-Free for personal and commercial use. Source code is not open source.
+DB Connect is freeware: free for personal and commercial use, and closed source. See [LICENSE](LICENSE). This repository holds the downloads, changelog and documentation, not the source code.
 
 ## Keywords
 

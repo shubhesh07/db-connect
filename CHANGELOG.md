@@ -2,6 +2,12 @@
 
 All notable changes to DB Connect will be documented in this file.
 
+## [3.9.1] - 2026-12-14
+
+✨ **⌘D (Ctrl+D on Windows) in the SQL editor copies the current line, or every line of the selection, onto the next line.** "Add cursor at next occurrence", which used ⌘D before, is now ⌘⇧D (Ctrl+Shift+D).
+🐛 In the results grid, ⌘D also copies a row you picked by clicking its row number; in 3.9.0 that did nothing.
+🐛 ⌘D on a result that cannot be edited now says why.
+
 ## [3.9.0] - 2026-12-14
 
 v3.9.0 makes editing data safer and more predictable on every engine, fixes bugs found in a full review of all eight, and adds **duplicate row** with ⌘D.

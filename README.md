@@ -149,7 +149,7 @@ Writes stay blocked until you grant them per connection, time-bounded, from the 
 | Shortcut | Action |
 |---|---|
 | `Cmd+Enter` | Execute query |
-| `Cmd+D` | Select current statement |
+| `Cmd+D` | Duplicate line or selection (editor), duplicate row (results) |
 | `Cmd+K` | Command palette |
 | `Cmd+T` / `Cmd+W` | New tab / close tab |
 | `Cmd+S` | Save query |

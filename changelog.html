@@ -481,6 +481,15 @@
     <div class="container" style="max-width:860px">
         <h1>Changelog</h1>
         <p class="lead">Every release, newest first. Downloads for each version are on <a href="https://github.com/shubhesh07/db-connect/releases" style="color:var(--accent)">GitHub Releases</a>.</p>
+<h2 id="v3.10.0">v3.10.0<span class="date">2026-12-15</span></h2>
+<h3>MySQL tab sessions</h3>
+<ul>
+<li><b>Each MySQL tab now keeps its own connection, as in MySQL Workbench.</b> <code>SET @promo_code = 'BACHAT60';</code> in one run, then <code>SELECT &hellip; WHERE promo_code = @promo_code;</code> in the next, now works. Session variables, temporary tables, <code>SET SESSION</code> values and a typed <code>USE</code> last between runs of that tab, and other tabs never see them.</li>
+<li>Begin / Commit runs on the tab's own connection too, so a variable set before Begin is visible inside the transaction.</li>
+<li><code>ROW_COUNT()</code>, <code>FOUND_ROWS()</code> and <code>SHOW WARNINGS</code> now report the tab's previous run.</li>
+<li>Before, each run borrowed any pooled connection: a variable set in one run was usually NULL in the next, and could show up in another tab.</li>
+<li>If a tab's connection is lost (a stopped or timed-out query, the server's idle timeout, a network drop), the next run opens a new one and says that earlier variables and temporary tables are gone. Closing a tab closes its connection. Up to 32 tabs per connection get their own; past that a run shares one and says so.</li>
+</ul>
 <h2 id="v3.9.1">v3.9.1<span class="date">2026-12-14</span></h2>
 <h3>Fixes</h3>
 <ul>

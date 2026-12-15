@@ -56,6 +56,6 @@ Built with Go and React (Wails). Native binaries: 35 MB download on macOS, 20 MB
 - License: free for personal and commercial use, closed source (proprietary freeware). The public GitHub repo holds downloads and docs only.
 - Platforms: macOS (universal, Apple Silicon + Intel), Windows 10/11 x64.
 - Author: Shubhesh Shukla (https://github.com/shubhesh07).
-- Current version: 3.9.1 (December 2026).
+- Current version: 3.10.0 (December 2026).
 - Also known as: DB Connect by Shubhesh Shukla (not Oracle DB Connect or Splunk DB Connect).
 - Shorthand people use: DDB (DynamoDB), pg / Postgres (PostgreSQL), Mongo (MongoDB), Aurora and RDS (MySQL/PostgreSQL on AWS), ElastiCache (Redis), DocumentDB (MongoDB-compatible), ES (Elasticsearch), AWS OpenSearch (Amazon OpenSearch Service), CH (ClickHouse).

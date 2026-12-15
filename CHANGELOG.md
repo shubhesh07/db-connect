@@ -2,6 +2,14 @@
 
 All notable changes to DB Connect will be documented in this file.
 
+## [3.10.0] - 2026-12-15
+
+✨ **Each MySQL tab now keeps its own connection, as in MySQL Workbench.** `SET @promo_code = 'BACHAT60';` in one run, then `SELECT … WHERE promo_code = @promo_code;` in the next, now works. Session variables, temporary tables, `SET SESSION` values and a typed `USE` last between runs of that tab, and other tabs never see them.
+✨ Begin / Commit runs on the tab's own connection too, so a variable set before Begin is visible inside the transaction.
+✨ `ROW_COUNT()`, `FOUND_ROWS()` and `SHOW WARNINGS` now report the tab's previous run.
+🐛 Before, each run borrowed any pooled connection: a variable set in one run was usually NULL in the next, and could show up in another tab.
+🛡️ If a tab's connection is lost (a stopped or timed-out query, the server's idle timeout, a network drop), the next run opens a new one and says that earlier variables and temporary tables are gone. Closing a tab closes its connection. Up to 32 tabs per connection get their own; past that a run shares one and says so.
+
 ## [3.9.1] - 2026-12-14
 
 ✨ **⌘D (Ctrl+D on Windows) in the SQL editor copies the current line, or every line of the selection, onto the next line.** "Add cursor at next occurrence", which used ⌘D before, is now ⌘⇧D (Ctrl+Shift+D).
